@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Aulão Especial — Oficina de Estudos</title>
+  <meta name="description" id="page-desc" content="Garanta sua vaga no Aulão Especial da Oficina de Estudos. Inscrição rápida e confirmação direta no WhatsApp!" />
+  <link rel="icon" type="image/png" href="assets/images/logo-blue.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    window.__ENV = {
+      SUPABASE_URL: 'https://qliosdkejhnxybrluriw.supabase.co',
+      SUPABASE_ANON_KEY: 'sb_publishable__JOFD8fFD995D2517MRJAQ_WTJlFi30',
+      WHATSAPP_NUMBER: '5581983059925',
+    };
+  </script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" role="banner">
+  <div class="header__inner">
+    <a href="/" class="header__logo" aria-label="Oficina de Estudos — Início">
+      <img src="assets/images/logo-white.png" alt="Oficina de Estudos" class="header__logo-img" />
+    </a>
+    <nav class="header__nav" id="main-nav" role="navigation" aria-label="Navegação principal">
+      <a href="#inscrever" class="btn btn--primary">GARANTIR MINHA VAGA</a>
+    </nav>
+    <button class="header__hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO DINÂMICO CONECTADO ÀS CAMPANHAS -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__dots" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__content animate-fadein">
+        <div class="hero__label" id="hero-label">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span id="hero-badge-text">Aulão Especial · Vagas Limitadas</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-3d" id="hero-title-highlight">GARANTA SUA VAGA NO AULÃO</span>
+        </h1>
+
+        <p class="hero__desc" id="hero-desc">
+          Participe do nosso Aulão exclusivo! Cadastre-se em segundos e receba todos os detalhes e links de acesso direto no seu WhatsApp.
+        </p>
+
+        <div class="hero__cta-group">
+          <a href="#inscrever" class="btn btn--primary btn--lg" id="hero-cta-btn">
+            QUERO PARTICIPAR DO AULÃO
+          </a>
+        </div>
+
+        <div class="hero__free-tag">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Inscrição 100% gratuita · Confirmação direta no WhatsApp
+        </div>
+      </div>
+
+      <div class="hero__image-wrap animate-fadein animate-fadein-delay-2">
+        <div class="hero__circle-accent" aria-hidden="true"></div>
+        <img id="hero-image" src="assets/images/aprovados-site.avif" alt="Aulão Oficina de Estudos" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="benefits" id="beneficios">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Vantagens Exclusivas</span>
+      <h2 class="section-header__title">POR QUE PARTICIPAR DO <span>AULÃO</span>?</h2>
+      <p class="section-header__desc">Uma experiência intensiva com os professores especialistas da Oficina de Estudos.</p>
+    </div>
+
+    <div class="benefits__grid">
+      <div class="benefit-card">
+        <div class="benefit-card__icon" aria-hidden="true">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="benefit-card__title">Conteúdo Direto ao Ponto</h3>
+        <p class="benefit-card__desc">Revisão focada nos tópicos com maior recorrência e peso no ENEM e SSA.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-card__icon" aria-hidden="true">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="benefit-card__title">Resolução de Questões</h3>
+        <p class="benefit-card__desc">Aprenda macetes de interpretação, resolução rápida e gestão de tempo.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-card__icon" aria-hidden="true">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <h3 class="benefit-card__title">Acesso ao Grupo VIP</h3>
+        <p class="benefit-card__desc">Receba o link da aula, materiais complementares e tire dúvidas no WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO DE INSCRIÇÃO COM REDIRECIONAMENTO WHATSAPP -->
+<section class="form-section" id="inscrever">
+  <div class="form-section__dots" aria-hidden="true"></div>
+  <div class="container form-section__container">
+    <div class="section-header">
+      <span class="badge">Inscrição Rápida</span>
+      <h2 class="section-header__title">GARANTA SEU <span>ACESSO</span></h2>
+      <p class="section-header__desc">Preencha seus dados para salvar sua vaga e falar com nossa equipe no WhatsApp.</p>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-wrap__header">
+        <div class="form-wrap__header-top">
+          <h3>Inscrição do Aulão</h3>
+          <span class="step-counter" id="step-counter">Passo 1 de 3</span>
+        </div>
+        <div class="timeline" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="timeline">
+          <div class="timeline__track">
+            <div class="timeline__fill" id="timeline-fill" style="width:0%;"></div>
+          </div>
+          <div class="timeline__steps">
+            <div class="timeline__step active" data-step="1">
+              <span class="timeline__dot">1</span>
+              <span class="timeline__label">Nome</span>
+            </div>
+            <div class="timeline__step" data-step="2">
+              <span class="timeline__dot">2</span>
+              <span class="timeline__label">E-mail</span>
+            </div>
+            <div class="timeline__step" data-step="3">
+              <span class="timeline__dot">3</span>
+              <span class="timeline__label">WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-wrap__body">
+        <form id="aulao-form" novalidate autocomplete="on">
+          <!-- ETAPA 1: NOME -->
+          <div class="form-step active" data-step="1">
+            <div class="form-group">
+              <label for="aulao-name">Qual é o seu nome completo? <span class="required">*</span></label>
+              <input type="text" id="aulao-name" name="name" class="form-control" placeholder="Digite seu nome completo" autocomplete="name" maxlength="120" />
+              <span class="form-error-msg" id="err-aulao-name" role="alert">Por favor, informe seu nome completo.</span>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn btn--primary btn--lg btn--full" id="next-1">
+                CONTINUAR
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ETAPA 2: E-MAIL -->
+          <div class="form-step" data-step="2">
+            <div class="form-group">
+              <label for="aulao-email">Qual é o seu melhor e-mail? <span class="required">*</span></label>
+              <input type="email" id="aulao-email" name="email" class="form-control" placeholder="seu@email.com" autocomplete="email" maxlength="200" />
+              <span class="form-error-msg" id="err-aulao-email" role="alert">Por favor, informe um e-mail válido.</span>
+            </div>
+            <div class="step-actions step-actions--split">
+              <button type="button" class="btn btn--ghost-dark" id="prev-2">← Voltar</button>
+              <button type="button" class="btn btn--primary btn--lg" id="next-2" style="flex:1;justify-content:center;">CONTINUAR →</button>
+            </div>
+          </div>
+
+          <!-- ETAPA 3: WHATSAPP + LGPD -->
+          <div class="form-step" data-step="3">
+            <div class="form-group">
+              <label for="aulao-phone">Seu número de WhatsApp com DDD <span class="required">*</span></label>
+              <input type="tel" id="aulao-phone" name="phone" class="form-control" placeholder="(81) 99999-9999" autocomplete="tel" maxlength="20" />
+              <span class="form-error-msg" id="err-aulao-phone" role="alert">Informe um WhatsApp válido com DDD.</span>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="aulao-privacy" name="privacy" />
+                <label for="aulao-privacy">
+                  Concordo com a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
+                  e os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a>.
+                </label>
+              </div>
+              <span class="form-error-msg" id="err-aulao-privacy" role="alert">É obrigatório aceitar os termos de privacidade.</span>
+            </div>
+
+            <div class="alert alert--error" id="form-alert-error" role="alert">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="form-alert-error-msg">Ocorreu um erro. Tente novamente.</span>
+            </div>
+
+            <div class="step-actions step-actions--split">
+              <button type="button" class="btn btn--ghost-dark" id="prev-3">← Voltar</button>
+              <button type="submit" class="btn btn--primary btn--lg" id="submit-btn" style="flex:1;justify-content:center;">
+                <span class="btn-text">GARANTIR VAGA NO WHATSAPP</span>
+                <span class="spinner spinner--dark" style="display:none;" id="submit-spinner"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="success-screen" id="success-screen" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">
+            <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3>Inscrição realizada com sucesso!</h3>
+          <p>Você está sendo redirecionado para o nosso WhatsApp oficial para confirmar sua vaga no Aulão.</p>
+          <a id="aulao-fallback-link" href="#" target="_blank" rel="noopener" class="btn btn--primary btn--lg" style="margin-top:.5rem;">
+            ENTRAR NO WHATSAPP AGORA
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo-wrap">
+          <img src="assets/images/logo-white.png" alt="Oficina de Estudos" class="footer__logo-img" />
+        </div>
+        <p class="footer__desc">Transformando a forma como você estuda com acompanhamento estratégico para ENEM e SSA.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#inscrever">Inscrição</a></li>
+          <li><a href="/funil-captacao-whatsapp">Matrículas e Cursos</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacidade">Política de Privacidade</a></li>
+          <li><a href="/termos">Termos de Uso</a></li>
+          <li><a href="/privacidade#cookies">Política de Cookies</a></li>
+          <li><a href="/privacidade#exclusao">Exclusão de Dados (LGPD)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span id="footer-year"></span> Oficina de Estudos. Todos os direitos reservados.</span>
+      <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+        <a href="/privacidade">Política de Privacidade</a>
+        <a href="/termos">Termos de Uso</a>
+        <a href="#" id="manage-cookies-btn">Gerenciar Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/aulao-funnel.js"></script>
+<script src="assets/js/cookies.js"></script>
+<script>
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const mainNav = document.getElementById('main-nav');
+  if (hamburgerBtn && mainNav) {
+    hamburgerBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+  }
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

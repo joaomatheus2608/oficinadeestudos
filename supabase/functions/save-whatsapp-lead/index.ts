@@ -3,6 +3,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://oficinadeestudosrec.vercel.app",
+  "https://form.oficinadeestudos.com",
+  "https://aulao.oficinadeestudos.com",
+  "https://oficinadeestudos.com",
   "http://localhost:3000",
   "http://localhost:5500",
   "http://127.0.0.1:5500",
@@ -46,12 +49,7 @@ function isValidPhoneBR(phone: string): boolean {
 }
 
 const VALID_INTERESTS = new Set(["enem", "ssa"]);
-const VALID_YEARS_BY_INTEREST: Record<string, Set<string>> = {
-  enem: new Set(["concluiu", "1_ano", "2_ano", "3_ano"]),
-  ssa: new Set(["9_ano", "1_ano", "2_ano", "3_ano"]),
-};
-const VALID_MODALITIES = new Set(["online", "presencial"]);
-const VALID_NETWORKS = new Set(["publica", "particular"]);
+const VALID_ORIGINS = new Set(["whatsapp", "email", "aulao"]);
 
 serve(async (req: Request) => {
   const cors = getCorsHeaders(req);
@@ -80,14 +78,20 @@ serve(async (req: Request) => {
     const name = String(body.name ?? "").trim();
     const email = String(body.email ?? "").trim().toLowerCase();
     const phone = String(body.phone ?? "").trim();
-    const interest = String(body.interest ?? "").trim().toLowerCase();
-    const schoolYear = String(body.school_year_2027 ?? "").trim().toLowerCase();
-    const modality = String(body.modality ?? "").trim().toLowerCase();
-    const schoolNetwork = String(body.school_network ?? "").trim().toLowerCase();
-    const entryPage = String(body.entry_page ?? "/funil-captacao-whatsapp").trim();
+    const origin = String(body.origin ?? "whatsapp").trim().toLowerCase();
+    const funnelId = String(body.funnel_id ?? (origin === "aulao" ? "funil-aulao" : "funil-whatsapp")).trim();
+    const entryPage = String(body.entry_page ?? (origin === "aulao" ? "/funil-aulao" : "/funil-captacao-whatsapp")).trim();
+    const campaignId = body.campaign_id ? String(body.campaign_id).trim() : null;
     const privacyConsent = Boolean(body.privacy_consent);
 
-    // Server-side validation
+    // Segmentation fields
+    const interest = body.interest ? String(body.interest).trim().toLowerCase() : null;
+    const schoolYear = body.school_year_2027 ? String(body.school_year_2027).trim().toLowerCase() : null;
+    const classSchedule = body.class_schedule ? String(body.class_schedule).trim() : null;
+    const modality = body.modality ? String(body.modality).trim().toLowerCase() : null;
+    const schoolNetwork = body.school_network ? String(body.school_network).trim().toLowerCase() : null;
+
+    // Common validations
     if (name.length < 3 || name.length > 120) {
       return reply({ error: "Informe um nome válido (mínimo 3 caracteres)." }, 400);
     }
@@ -100,87 +104,114 @@ serve(async (req: Request) => {
     if (!privacyConsent) {
       return reply({ error: "É obrigatório aceitar a política de privacidade." }, 400);
     }
-    if (!VALID_INTERESTS.has(interest)) {
-      return reply({ error: "Selecione um interesse válido (ENEM ou SSA)." }, 400);
-    }
-    if (!VALID_YEARS_BY_INTEREST[interest]?.has(schoolYear)) {
-      return reply({ error: "Ano escolar inválido para o caminho selecionado." }, 400);
-    }
-    if (!VALID_MODALITIES.has(modality)) {
-      return reply({ error: "Selecione uma modalidade válida (Online ou Presencial)." }, 400);
-    }
-    if (!VALID_NETWORKS.has(schoolNetwork)) {
-      return reply({ error: "Selecione uma rede de ensino válida." }, 400);
+
+    // Origin validation
+    const safeOrigin = VALID_ORIGINS.has(origin) ? origin : "whatsapp";
+
+    // Strict validation only if origin is whatsapp
+    if (safeOrigin === "whatsapp") {
+      if (!interest || !VALID_INTERESTS.has(interest)) {
+        return reply({ error: "Selecione um interesse válido (ENEM ou SSA)." }, 400);
+      }
+      if (!modality) {
+        return reply({ error: "Selecione uma modalidade válida." }, 400);
+      }
+      if (!schoolNetwork) {
+        return reply({ error: "Selecione uma rede de ensino válida." }, 400);
+      }
     }
 
     const phoneDigits = phone.replace(/\D/g, "");
     const nowIso = new Date().toISOString();
 
-    // Check existing WhatsApp funnel lead by email or phone_digits to avoid duplicate clutter
-    const { data: existingByEmail } = await supabase
+    // Check existing lead
+    let queryEmail = supabase
       .from("leads")
       .select("id")
-      .eq("origin", "whatsapp")
+      .eq("origin", safeOrigin);
+
+    if (safeOrigin === "aulao" && campaignId) {
+      queryEmail = queryEmail.eq("campaign_id", campaignId);
+    }
+
+    const { data: existingByEmail } = await queryEmail
       .ilike("email", email)
       .maybeSingle();
 
-    const { data: existingByPhone } = await supabase
-      .from("leads")
-      .select("id")
-      .eq("origin", "whatsapp")
-      .eq("phone_digits", phoneDigits)
-      .maybeSingle();
+    let existingLead = existingByEmail;
+    if (!existingLead) {
+      let queryPhone = supabase
+        .from("leads")
+        .select("id")
+        .eq("origin", safeOrigin);
 
-    const existingLead = existingByEmail ?? existingByPhone;
+      if (safeOrigin === "aulao" && campaignId) {
+        queryPhone = queryPhone.eq("campaign_id", campaignId);
+      }
+
+      const { data: existingByPhone } = await queryPhone
+        .eq("phone_digits", phoneDigits)
+        .maybeSingle();
+
+      existingLead = existingByPhone;
+    }
 
     if (existingLead) {
+      const updateData: Record<string, unknown> = {
+        name,
+        email,
+        phone,
+        entry_page: entryPage,
+        funnel_id: funnelId,
+        updated_at: nowIso,
+      };
+
+      if (interest) updateData.interest = interest;
+      if (schoolYear) updateData.school_year_2027 = schoolYear;
+      if (classSchedule) updateData.class_schedule = classSchedule;
+      if (modality) updateData.modality = modality;
+      if (schoolNetwork) updateData.school_network = schoolNetwork;
+      if (campaignId) updateData.campaign_id = campaignId;
+
       const { error: updateErr } = await supabase
         .from("leads")
-        .update({
-          name,
-          email,
-          phone,
-          interest,
-          school_year_2027: schoolYear,
-          modality,
-          school_network: schoolNetwork,
-          entry_page: entryPage,
-          funnel_id: "funil-whatsapp",
-          updated_at: nowIso,
-        })
+        .update(updateData)
         .eq("id", existingLead.id);
 
       if (updateErr) {
-        console.error("WhatsApp lead update error:", updateErr);
+        console.error("Lead update error:", updateErr);
         return reply({ error: "Erro ao atualizar cadastro." }, 500);
       }
 
       return reply({ ok: true, lead_id: existingLead.id, updated: true });
     }
 
+    const insertData: Record<string, unknown> = {
+      name,
+      email,
+      phone,
+      campaign_id: campaignId,
+      privacy_consent: true,
+      origin: safeOrigin,
+      entry_page: entryPage,
+      funnel_id: funnelId,
+      interest,
+      school_year_2027: schoolYear,
+      class_schedule: classSchedule,
+      modality,
+      school_network: schoolNetwork,
+      lead_status: "novo",
+      updated_at: nowIso,
+    };
+
     const { data: insertedLead, error: insertErr } = await supabase
       .from("leads")
-      .insert({
-        name,
-        email,
-        phone,
-        campaign_id: null,
-        privacy_consent: true,
-        origin: "whatsapp",
-        entry_page: entryPage,
-        funnel_id: "funil-whatsapp",
-        interest,
-        school_year_2027: schoolYear,
-        modality,
-        school_network: schoolNetwork,
-        lead_status: "novo",
-        updated_at: nowIso,
-      })
+      .insert(insertData)
       .select("id")
       .single();
 
     if (insertErr || !insertedLead) {
-      console.error("WhatsApp lead insert error:", insertErr);
+      console.error("Lead insert error:", insertErr);
       return reply({ error: "Erro ao registrar cadastro." }, 500);
     }
 

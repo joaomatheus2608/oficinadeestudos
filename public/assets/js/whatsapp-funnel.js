@@ -19,7 +19,8 @@
       { value: '3_ano', label: '3º ano' },
     ],
     ssa: [
-      { value: '9_ano', label: '9º ano' },
+      { value: 'ssa_1', label: 'SSA 1' },
+      { value: 'ssa_2', label: 'SSA 2' },
       { value: '1_ano', label: '1º ano' },
       { value: '2_ano', label: '2º ano' },
       { value: '3_ano', label: '3º ano' },
@@ -39,10 +40,70 @@
 
   const YEAR_LABELS = {
     concluiu: 'Concluí o Ensino Médio',
+    ssa_1: 'SSA 1',
+    ssa_2: 'SSA 2',
     '9_ano': '9º ano',
     '1_ano': '1º ano',
     '2_ano': '2º ano',
     '3_ano': '3º ano',
+  };
+
+  const SCHEDULE_OPTIONS = {
+    ssa_1: [
+      {
+        value: 'sabado_0830_1200',
+        label: 'Sábado — 08h30 às 12h',
+        sub: 'Turma presencial de sábado pela manhã',
+        disabled: false,
+      },
+      {
+        value: 'ter_qui_1845_2100',
+        label: 'Terças e Quintas — 18h45 às 21h',
+        sub: 'Turma noturna durante a semana',
+        disabled: false,
+      },
+    ],
+    ssa_2: [
+      {
+        value: 'sabado_0830_1200',
+        label: 'Sábado — 08h30 às 12h',
+        sub: 'Turma de sábado (Turma lotada)',
+        badge: 'TURMA LOTADA',
+        disabled: true,
+      },
+      {
+        value: 'ter_qui_1845_2100',
+        label: 'Terças e Quintas — 18h45 às 21h',
+        sub: 'Vagas disponíveis na turma noturna',
+        disabled: false,
+      },
+    ],
+    default: [
+      {
+        value: 'ter_qui_1845_2100',
+        label: 'Terças e Quintas — 18h45 às 21h',
+        sub: 'Turma regular durante a semana',
+        disabled: false,
+      },
+      {
+        value: 'sabado_0830_1200',
+        label: 'Sábado — 08h30 às 12h',
+        sub: 'Aulas aos sábados pela manhã',
+        disabled: false,
+      },
+      {
+        value: 'a_definir',
+        label: 'A combinar / Consultar opções',
+        sub: 'Verificar disponibilidade com o consultor pedagógico',
+        disabled: false,
+      },
+    ],
+  };
+
+  const SCHEDULE_LABELS = {
+    sabado_0830_1200: 'Sábado (08h30 às 12h)',
+    ter_qui_1845_2100: 'Terças e Quintas (18h45 às 21h)',
+    a_definir: 'A combinar com a coordenação',
   };
 
   const MODALITY_LABELS = {
@@ -59,6 +120,7 @@
     step: 1,
     interest: '',
     school_year_2027: '',
+    class_schedule: '',
     modality: '',
     school_network: '',
     isSubmitting: false,
@@ -76,6 +138,7 @@
   const errPrivacy = document.getElementById('err-wa-privacy');
   const errInterest = document.getElementById('err-wa-interest');
   const errYear = document.getElementById('err-wa-year');
+  const errSchedule = document.getElementById('err-wa-schedule');
   const errModality = document.getElementById('err-wa-modality');
   const errNetwork = document.getElementById('err-wa-network');
 
@@ -94,7 +157,7 @@
 
   function goToStep(step) {
     state.step = step;
-    const total = 5;
+    const total = 6;
     document.querySelectorAll('.form-step').forEach((el) => {
       el.classList.toggle('active', Number(el.dataset.step) === step);
     });
@@ -119,13 +182,15 @@
     container.innerHTML = options
       .map(
         (opt) => `
-      <button type="button" class="choice-card ${selectedValue === opt.value ? 'selected' : ''}" data-value="${opt.value}">
+      <button type="button" class="choice-card ${selectedValue === opt.value ? 'selected' : ''} ${opt.disabled ? 'disabled' : ''}" data-value="${opt.value}" ${opt.disabled ? 'disabled' : ''}>
         <span class="choice-card__title">${opt.label}</span>
+        ${opt.sub ? `<span class="choice-card__sub">${opt.sub}</span>` : ''}
+        ${opt.badge ? `<span class="choice-badge-lotado">${opt.badge}</span>` : ''}
       </button>`
       )
       .join('');
 
-    container.querySelectorAll('.choice-card').forEach((btn) => {
+    container.querySelectorAll('.choice-card:not(.disabled)').forEach((btn) => {
       btn.addEventListener('click', () => {
         container.querySelectorAll('.choice-card').forEach((b) => b.classList.remove('selected'));
         btn.classList.add('selected');
@@ -161,12 +226,13 @@
       `Olá! Meu nome é ${payload.name}.`,
       '',
       `Tenho interesse no ${payload.interest.toUpperCase()}.`,
-      `Ano escolar: ${YEAR_LABELS[payload.school_year_2027] || payload.school_year_2027}.`,
+      `Ano/Etapa: ${YEAR_LABELS[payload.school_year_2027] || payload.school_year_2027}.`,
+      payload.class_schedule ? `Horário preferencial: ${SCHEDULE_LABELS[payload.class_schedule] || payload.class_schedule}.` : '',
       `Modalidade: ${MODALITY_LABELS[payload.modality] || payload.modality}.`,
       `Rede de ensino: ${NETWORK_LABELS[payload.school_network] || payload.school_network}.`,
       '',
-      'Gostaria de saber mais sobre o curso!',
-    ].join('\n');
+      'Gostaria de saber mais sobre as turmas e matrícula!',
+    ].filter(Boolean).join('\n');
 
     return `https://wa.me/${dest}?text=${encodeURIComponent(msg)}`;
   }
@@ -206,12 +272,13 @@
       if (state.interest !== val) {
         state.interest = val;
         state.school_year_2027 = '';
+        state.class_schedule = '';
         state.school_network = '';
       }
       errInterest?.classList.remove('visible');
     });
 
-    // Step 4 choice: Online / Presencial
+    // Step 5 choice: Online / Presencial
     setupStaticChoices('choice-modality', (val) => {
       state.modality = val;
       errModality?.classList.remove('visible');
@@ -227,6 +294,12 @@
       if (!state.interest) {
         errInterest?.classList.add('visible');
         return;
+      }
+      const labelYear = document.getElementById('label-choice-year');
+      if (labelYear) {
+        labelYear.innerHTML = state.interest === 'ssa'
+          ? 'Qual etapa do SSA você vai fazer? <span class="required">*</span>'
+          : 'Qual será seu ano na escola em 2027? <span class="required">*</span>';
       }
       renderChoiceButtons('choice-year', YEAR_OPTIONS[state.interest], state.school_year_2027, (val) => {
         state.school_year_2027 = val;
@@ -245,19 +318,34 @@
         errYear?.classList.add('visible');
         return;
       }
+      // Populate schedule choices based on selected year/etapa
+      const scheduleOptions = SCHEDULE_OPTIONS[state.school_year_2027] || SCHEDULE_OPTIONS.default;
+      renderChoiceButtons('choice-schedule', scheduleOptions, state.class_schedule, (val) => {
+        state.class_schedule = val;
+        errSchedule?.classList.remove('visible');
+      });
       goToStep(4);
     });
 
     document.getElementById('wa-prev-4')?.addEventListener('click', () => goToStep(3));
     document.getElementById('wa-next-4')?.addEventListener('click', () => {
-      if (!state.modality) {
-        errModality?.classList.add('visible');
+      if (!state.class_schedule) {
+        errSchedule?.classList.add('visible');
         return;
       }
       goToStep(5);
     });
 
     document.getElementById('wa-prev-5')?.addEventListener('click', () => goToStep(4));
+    document.getElementById('wa-next-5')?.addEventListener('click', () => {
+      if (!state.modality) {
+        errModality?.classList.add('visible');
+        return;
+      }
+      goToStep(6);
+    });
+
+    document.getElementById('wa-prev-6')?.addEventListener('click', () => goToStep(5));
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -267,7 +355,8 @@
       if (!validateStep1()) { goToStep(1); return; }
       if (!state.interest) { goToStep(2); errInterest?.classList.add('visible'); return; }
       if (!state.school_year_2027) { goToStep(3); errYear?.classList.add('visible'); return; }
-      if (!state.modality) { goToStep(4); errModality?.classList.add('visible'); return; }
+      if (!state.class_schedule) { goToStep(4); errSchedule?.classList.add('visible'); return; }
+      if (!state.modality) { goToStep(5); errModality?.classList.add('visible'); return; }
       if (!state.school_network) {
         errNetwork?.classList.add('visible');
         return;
@@ -286,6 +375,7 @@
         email: fEmail.value.trim().toLowerCase(),
         interest: state.interest,
         school_year_2027: state.school_year_2027,
+        class_schedule: state.class_schedule,
         modality: state.modality,
         school_network: state.school_network,
         entry_page: window.location.pathname || '/funil-captacao-whatsapp',

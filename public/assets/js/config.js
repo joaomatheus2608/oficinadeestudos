@@ -10,7 +10,7 @@ const APP_CONFIG = {
   edgeFunctionsUrl: (window.__ENV?.SUPABASE_URL || 'YOUR_SUPABASE_URL') + '/functions/v1',
   // Número oficial de destino do Funil WhatsApp (DDI 55 + DDD + número, apenas dígitos)
   // Altere apenas esta linha quando a cliente definir o WhatsApp oficial de atendimento.
-  whatsappDestinationNumber: window.__ENV?.WHATSAPP_NUMBER || '5581999999999',
+  whatsappDestinationNumber: window.__ENV?.WHATSAPP_NUMBER || '5581983059925',
 };
 
 // Make Supabase client available globally

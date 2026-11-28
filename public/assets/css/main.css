@@ -681,6 +681,30 @@ p { font-size: 1rem; }
   line-height: 1.4;
 }
 
+.choice-card.disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  background: #f1f3f6;
+  border-color: #d1d5db;
+}
+.choice-card.disabled:hover {
+  transform: none;
+  border-color: #d1d5db;
+  background: #f1f3f6;
+}
+.choice-badge-lotado {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #dc2626;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  margin-top: .25rem;
+  width: fit-content;
+}
+
 /* ---- Cookie Consent Banner (LGPD) ---- */
 .cookie-banner {
   position: fixed;

@@ -25,7 +25,7 @@
       SUPABASE_URL: 'https://qliosdkejhnxybrluriw.supabase.co',
       SUPABASE_ANON_KEY: 'sb_publishable__JOFD8fFD995D2517MRJAQ_WTJlFi30',
       // Altere para o número oficial de atendimento (55 + DDD + número)
-      WHATSAPP_NUMBER: '5581987734133',
+      WHATSAPP_NUMBER: '5581983059925',
     };
   </script>
 </head>
@@ -82,10 +82,14 @@
             </div>
             <div class="timeline__step" data-step="4">
               <span class="timeline__dot">4</span>
-              <span class="timeline__label">Modalidade</span>
+              <span class="timeline__label">Horário</span>
             </div>
             <div class="timeline__step" data-step="5">
               <span class="timeline__dot">5</span>
+              <span class="timeline__label">Modalidade</span>
+            </div>
+            <div class="timeline__step" data-step="6">
+              <span class="timeline__dot">6</span>
               <span class="timeline__label">Rede</span>
             </div>
           </div>
@@ -156,12 +160,12 @@
             </div>
           </div>
 
-          <!-- ETAPA 3: ANO ESCOLAR EM 2027 (CONDICIONAL) -->
+          <!-- ETAPA 3: ANO / ETAPA ESCOLAR (CONDICIONAL) -->
           <div class="form-step" data-step="3">
             <div class="form-group">
-              <label>Qual será seu ano na escola em 2027? <span class="required">*</span></label>
+              <label id="label-choice-year">Qual será seu ano ou etapa em 2027? <span class="required">*</span></label>
               <div class="choice-grid" id="choice-year"></div>
-              <span class="form-error-msg" id="err-wa-year" role="alert">Selecione seu ano escolar em 2027.</span>
+              <span class="form-error-msg" id="err-wa-year" role="alert">Selecione seu ano escolar ou etapa.</span>
             </div>
             <div class="step-actions step-actions--split">
               <button type="button" class="btn btn--ghost-dark" id="wa-prev-3">← Voltar</button>
@@ -169,8 +173,21 @@
             </div>
           </div>
 
-          <!-- ETAPA 4: MODALIDADE -->
+          <!-- ETAPA 4: HORÁRIO DA TURMA (SE SSA) OU CONTINUAR DIRETO -->
           <div class="form-step" data-step="4">
+            <div class="form-group">
+              <label>Qual horário de aula você prefere? <span class="required">*</span></label>
+              <div class="choice-grid" id="choice-schedule"></div>
+              <span class="form-error-msg" id="err-wa-schedule" role="alert">Selecione uma opção de horário para continuar.</span>
+            </div>
+            <div class="step-actions step-actions--split">
+              <button type="button" class="btn btn--ghost-dark" id="wa-prev-4">← Voltar</button>
+              <button type="button" class="btn btn--primary btn--lg" id="wa-next-4" style="flex:1;justify-content:center;">CONTINUAR →</button>
+            </div>
+          </div>
+
+          <!-- ETAPA 5: MODALIDADE -->
+          <div class="form-step" data-step="5">
             <div class="form-group">
               <label>Qual modalidade você prefere? <span class="required">*</span></label>
               <div class="choice-grid" id="choice-modality">
@@ -186,13 +203,13 @@
               <span class="form-error-msg" id="err-wa-modality" role="alert">Selecione Online ou Presencial.</span>
             </div>
             <div class="step-actions step-actions--split">
-              <button type="button" class="btn btn--ghost-dark" id="wa-prev-4">← Voltar</button>
-              <button type="button" class="btn btn--primary btn--lg" id="wa-next-4" style="flex:1;justify-content:center;">CONTINUAR →</button>
+              <button type="button" class="btn btn--ghost-dark" id="wa-prev-5">← Voltar</button>
+              <button type="button" class="btn btn--primary btn--lg" id="wa-next-5" style="flex:1;justify-content:center;">CONTINUAR →</button>
             </div>
           </div>
 
-          <!-- ETAPA 5: REDE DE ENSINO (ORDEM CONDICIONAL) -->
-          <div class="form-step" data-step="5">
+          <!-- ETAPA 6: REDE DE ENSINO (ORDEM CONDICIONAL) -->
+          <div class="form-step" data-step="6">
             <div class="form-group">
               <label>Você é estudante de qual rede de ensino? <span class="required">*</span></label>
               <div class="choice-grid" id="choice-network"></div>
@@ -205,7 +222,7 @@
             </div>
 
             <div class="step-actions step-actions--split">
-              <button type="button" class="btn btn--ghost-dark" id="wa-prev-5">← Voltar</button>
+              <button type="button" class="btn btn--ghost-dark" id="wa-prev-6">← Voltar</button>
               <button type="submit" class="btn btn--primary btn--lg" id="wa-submit-btn" style="flex:1;justify-content:center;">
                 <span class="btn-text">FINALIZAR E IR PARA WHATSAPP</span>
                 <span class="spinner" style="display:none;" id="wa-submit-spinner"></span>

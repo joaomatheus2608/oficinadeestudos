@@ -407,6 +407,7 @@ p { font-size: .95rem; }
 }
 .origin-badge--whatsapp { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
 .origin-badge--email    { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.origin-badge--aulao    { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
