@@ -714,6 +714,18 @@ p { font-size: 1rem; }
   margin-top: .25rem;
   width: fit-content;
 }
+.choice-badge-aberto {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  margin-top: .25rem;
+  width: fit-content;
+}
 
 /* ---- Cookie Consent Banner (LGPD) ---- */
 .cookie-banner {

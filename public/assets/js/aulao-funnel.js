@@ -1,9 +1,14 @@
 /**
  * OFICINA DE ESTUDOS — Funil Aulão
  * - Lê a campanha ativa do Supabase (título, descrição, imagem)
- * - Coleta dados do aluno em 3 etapas (Nome, E-mail, WhatsApp + LGPD)
+ * - Coleta dados do aluno em 5 etapas:
+ *   1. Nome completo
+ *   2. WhatsApp com DDD
+ *   3. E-mail
+ *   4. Qual aula deseja participar (SSA 1 ou SSA 2)
+ *   5. Horário da turma (Sábado 8h30 às 13h ou Ter/Qui 18h45 às 21h, com regras de vagas) + LGPD
  * - Salva o lead no Supabase com origem "aulao" e vínculo com a campanha
- * - Redireciona automaticamente para o WhatsApp com mensagem formatada
+ * - Redireciona automaticamente para o WhatsApp com mensagem personalizada
  */
 (function () {
   'use strict';
@@ -11,35 +16,46 @@
   let activeCampaign = null;
   let isSubmitting = false;
 
+  let selectedSSA = '';
+  let selectedSchedule = '';
+
   // DOM
-  const heroTitle = document.getElementById('hero-title');
   const heroTitleHL = document.getElementById('hero-title-highlight');
-  const heroDesc = document.getElementById('hero-desc');
-  const heroBadge = document.getElementById('hero-badge-text');
-  const heroImage = document.getElementById('hero-image');
+  const heroDesc    = document.getElementById('hero-desc');
+  const heroBadge   = document.getElementById('hero-badge-text');
+  const heroImage   = document.getElementById('hero-image');
 
-  const form = document.getElementById('aulao-form');
-  const fName = document.getElementById('aulao-name');
-  const fEmail = document.getElementById('aulao-email');
-  const fPhone = document.getElementById('aulao-phone');
-  const fPrivacy = document.getElementById('aulao-privacy');
+  const form        = document.getElementById('aulao-form');
+  const fName       = document.getElementById('aulao-name');
+  const fPhone      = document.getElementById('aulao-phone');
+  const fEmail      = document.getElementById('aulao-email');
+  const fPrivacy    = document.getElementById('aulao-privacy');
 
-  const errName = document.getElementById('err-aulao-name');
-  const errEmail = document.getElementById('err-aulao-email');
-  const errPhone = document.getElementById('err-aulao-phone');
-  const errPrivacy = document.getElementById('err-aulao-privacy');
+  const errName     = document.getElementById('err-aulao-name');
+  const errPhone    = document.getElementById('err-aulao-phone');
+  const errEmail    = document.getElementById('err-aulao-email');
+  const errSSA      = document.getElementById('err-aulao-ssa');
+  const errSchedule = document.getElementById('err-aulao-schedule');
+  const errPrivacy  = document.getElementById('err-aulao-privacy');
 
-  const alertError = document.getElementById('form-alert-error');
+  const scheduleGrid = document.getElementById('choice-aulao-schedule');
+
+  const alertError    = document.getElementById('form-alert-error');
   const alertErrorMsg = document.getElementById('form-alert-error-msg');
-  const submitBtn = document.getElementById('submit-btn');
+  const submitBtn     = document.getElementById('submit-btn');
   const submitSpinner = document.getElementById('submit-spinner');
   const successScreen = document.getElementById('success-screen');
-  const fallbackLink = document.getElementById('aulao-fallback-link');
+  const fallbackLink  = document.getElementById('aulao-fallback-link');
 
   const next1 = document.getElementById('next-1');
   const next2 = document.getElementById('next-2');
+  const next3 = document.getElementById('next-3');
+  const next4 = document.getElementById('next-4');
+
   const prev2 = document.getElementById('prev-2');
   const prev3 = document.getElementById('prev-3');
+  const prev4 = document.getElementById('prev-4');
+  const prev5 = document.getElementById('prev-5');
 
   function setFieldState(field, errEl, valid) {
     if (field) field.classList.toggle('error', !valid);
@@ -59,9 +75,59 @@
       if (dot) dot.textContent = s < step ? '✓' : String(s);
     });
     const fill = document.getElementById('timeline-fill');
-    if (fill) fill.style.width = `${((step - 1) / 2) * 100}%`;
+    if (fill) fill.style.width = `${((step - 1) / 4) * 100}%`;
     const counter = document.getElementById('step-counter');
-    if (counter) counter.textContent = `Passo ${step} de 3`;
+    if (counter) counter.textContent = `Passo ${step} de 5`;
+
+    if (step === 5) {
+      renderScheduleOptions();
+    }
+  }
+
+  function renderScheduleOptions() {
+    if (!scheduleGrid) return;
+
+    if (selectedSSA === 'ssa_2' && selectedSchedule === 'ter_qui_1845_2100') {
+      selectedSchedule = '';
+    }
+
+    if (selectedSSA === 'ssa_2') {
+      scheduleGrid.innerHTML = `
+        <button type="button" class="choice-card ${selectedSchedule === 'sabado_0830_1300' ? 'selected' : ''}" data-value="sabado_0830_1300">
+          <span class="choice-card__title">Sábado: 8h30 às 13h</span>
+          <span class="choice-card__sub">Aulão presencial intensivo no sábado</span>
+          <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 2</span>
+        </button>
+        <div class="choice-card disabled" style="cursor:not-allowed;" title="Vagas da semana exclusivas para SSA 1">
+          <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
+          <span class="choice-card__sub">Para quem for na semana, só terá vaga para o SSA 1.</span>
+          <span class="choice-badge-lotado">🔴 Indisponível (Semana apenas SSA 1)</span>
+        </div>
+      `;
+    } else {
+      // SSA 1: Both Saturday and Weekday are available
+      scheduleGrid.innerHTML = `
+        <button type="button" class="choice-card ${selectedSchedule === 'sabado_0830_1300' ? 'selected' : ''}" data-value="sabado_0830_1300">
+          <span class="choice-card__title">Sábado: 8h30 às 13h</span>
+          <span class="choice-card__sub">Aulão presencial intensivo no sábado</span>
+          <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 1</span>
+        </button>
+        <button type="button" class="choice-card ${selectedSchedule === 'ter_qui_1845_2100' ? 'selected' : ''}" data-value="ter_qui_1845_2100">
+          <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
+          <span class="choice-card__sub">Aulão no período da noite durante a semana</span>
+          <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 1</span>
+        </button>
+      `;
+    }
+
+    scheduleGrid.querySelectorAll('.choice-card:not(.disabled)').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scheduleGrid.querySelectorAll('.choice-card').forEach((c) => c.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedSchedule = btn.dataset.value;
+        if (errSchedule) errSchedule.classList.remove('visible');
+      });
+    });
   }
 
   async function loadActiveCampaign() {
@@ -96,12 +162,19 @@
   function buildWhatsAppUrl(payload) {
     const dest = String(APP_CONFIG.whatsappDestinationNumber || '5581983059925').replace(/\D/g, '');
     const campName = activeCampaign?.name || activeCampaign?.title || 'Aulão Especial';
+    const ssaText = payload.school_year_2027 === 'ssa_2' ? 'SSA 2' : 'SSA 1';
+    const scheduleText = payload.class_schedule === 'ter_qui_1845_2100'
+      ? 'Terça e quinta (18h45 às 21h)'
+      : 'Sábado (8h30 às 13h)';
+
     const msg = [
       `Olá! Meu nome é ${payload.name}.`,
       '',
       `Acabei de me inscrever no ${campName}!`,
-      `E-mail: ${payload.email}`,
+      `Aula: ${ssaText}`,
+      `Horário: ${scheduleText}`,
       `WhatsApp: ${payload.phone}`,
+      `E-mail: ${payload.email}`,
       '',
       'Gostaria de confirmar minha inscrição e receber o meu ingresso para as aulas abertas!',
     ].join('\n');
@@ -116,32 +189,78 @@
       });
     }
 
+    // Step 1: Nome
     if (next1) {
       next1.addEventListener('click', () => {
         if (setFieldState(fName, errName, Validate.name(fName.value))) goToStep(2);
       });
     }
+
+    // Step 2: WhatsApp
     if (next2) {
       next2.addEventListener('click', () => {
-        if (setFieldState(fEmail, errEmail, Validate.email(fEmail.value))) goToStep(3);
+        if (setFieldState(fPhone, errPhone, Validate.phone(fPhone.value))) goToStep(3);
       });
     }
+
+    // Step 3: E-mail
+    if (next3) {
+      next3.addEventListener('click', () => {
+        if (setFieldState(fEmail, errEmail, Validate.email(fEmail.value))) goToStep(4);
+      });
+    }
+
+    // Step 4: SSA Selection Cards
+    document.querySelectorAll('#choice-aulao-ssa .choice-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#choice-aulao-ssa .choice-card').forEach((c) => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedSSA = card.dataset.value;
+        if (errSSA) errSSA.classList.remove('visible');
+      });
+    });
+
+    if (next4) {
+      next4.addEventListener('click', () => {
+        if (!selectedSSA) {
+          if (errSSA) errSSA.classList.add('visible');
+          return;
+        }
+        if (errSSA) errSSA.classList.remove('visible');
+        goToStep(5);
+      });
+    }
+
+    // Back buttons
     if (prev2) prev2.addEventListener('click', () => goToStep(1));
     if (prev3) prev3.addEventListener('click', () => goToStep(2));
+    if (prev4) prev4.addEventListener('click', () => goToStep(3));
+    if (prev5) prev5.addEventListener('click', () => goToStep(4));
 
+    // Blur validations
     if (fName) fName.addEventListener('blur', () => setFieldState(fName, errName, Validate.name(fName.value)));
-    if (fEmail) fEmail.addEventListener('blur', () => setFieldState(fEmail, errEmail, Validate.email(fEmail.value)));
     if (fPhone) fPhone.addEventListener('blur', () => setFieldState(fPhone, errPhone, Validate.phone(fPhone.value)));
+    if (fEmail) fEmail.addEventListener('blur', () => setFieldState(fEmail, errEmail, Validate.email(fEmail.value)));
     if (fPrivacy) fPrivacy.addEventListener('change', () => setFieldState(fPrivacy, errPrivacy, fPrivacy.checked));
 
+    // Form Submit (Step 5)
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isSubmitting) return;
 
       let ok = true;
       if (!setFieldState(fName, errName, Validate.name(fName.value))) { goToStep(1); return; }
-      if (!setFieldState(fEmail, errEmail, Validate.email(fEmail.value))) { goToStep(2); return; }
-      if (!setFieldState(fPhone, errPhone, Validate.phone(fPhone.value))) ok = false;
+      if (!setFieldState(fPhone, errPhone, Validate.phone(fPhone.value))) { goToStep(2); return; }
+      if (!setFieldState(fEmail, errEmail, Validate.email(fEmail.value))) { goToStep(3); return; }
+      if (!selectedSSA) { goToStep(4); return; }
+
+      if (!selectedSchedule) {
+        if (errSchedule) errSchedule.classList.add('visible');
+        ok = false;
+      } else {
+        if (errSchedule) errSchedule.classList.remove('visible');
+      }
+
       if (!setFieldState(fPrivacy, errPrivacy, fPrivacy.checked)) ok = false;
 
       if (!ok) return;
@@ -166,6 +285,9 @@
         funnel_id: 'funil-aulao',
         entry_page: window.location.pathname || '/funil-aulao',
         privacy_consent: true,
+        interest: 'ssa',
+        school_year_2027: selectedSSA,
+        class_schedule: selectedSchedule,
       };
 
       try {

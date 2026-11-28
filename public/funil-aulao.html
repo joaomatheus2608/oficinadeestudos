@@ -93,24 +93,32 @@
       <div class="form-wrap__header">
         <div class="form-wrap__header-top">
           <h3>Inscrição do Aulão</h3>
-          <span class="step-counter" id="step-counter">Passo 1 de 3</span>
+          <span class="step-counter" id="step-counter">Passo 1 de 5</span>
         </div>
-        <div class="timeline" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="timeline">
+        <div class="timeline" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="timeline">
           <div class="timeline__track">
             <div class="timeline__fill" id="timeline-fill" style="width:0%;"></div>
           </div>
-          <div class="timeline__steps">
+          <div class="timeline__steps wa-timeline__steps">
             <div class="timeline__step active" data-step="1">
               <span class="timeline__dot">1</span>
               <span class="timeline__label">Nome</span>
             </div>
             <div class="timeline__step" data-step="2">
               <span class="timeline__dot">2</span>
-              <span class="timeline__label">E-mail</span>
+              <span class="timeline__label">WhatsApp</span>
             </div>
             <div class="timeline__step" data-step="3">
               <span class="timeline__dot">3</span>
-              <span class="timeline__label">WhatsApp</span>
+              <span class="timeline__label">E-mail</span>
+            </div>
+            <div class="timeline__step" data-step="4">
+              <span class="timeline__dot">4</span>
+              <span class="timeline__label">Aula</span>
+            </div>
+            <div class="timeline__step" data-step="5">
+              <span class="timeline__dot">5</span>
+              <span class="timeline__label">Horário</span>
             </div>
           </div>
         </div>
@@ -133,12 +141,12 @@
             </div>
           </div>
 
-          <!-- ETAPA 2: E-MAIL -->
+          <!-- ETAPA 2: WHATSAPP -->
           <div class="form-step" data-step="2">
             <div class="form-group">
-              <label for="aulao-email">Qual é o seu melhor e-mail? <span class="required">*</span></label>
-              <input type="email" id="aulao-email" name="email" class="form-control" placeholder="seu@email.com" autocomplete="email" maxlength="200" />
-              <span class="form-error-msg" id="err-aulao-email" role="alert">Por favor, informe um e-mail válido.</span>
+              <label for="aulao-phone">Seu número de WhatsApp com DDD <span class="required">*</span></label>
+              <input type="tel" id="aulao-phone" name="phone" class="form-control" placeholder="(81) 99999-9999" autocomplete="tel" maxlength="20" />
+              <span class="form-error-msg" id="err-aulao-phone" role="alert">Informe um WhatsApp válido com DDD.</span>
             </div>
             <div class="step-actions step-actions--split">
               <button type="button" class="btn btn--ghost-dark" id="prev-2">← Voltar</button>
@@ -146,17 +154,52 @@
             </div>
           </div>
 
-          <!-- ETAPA 3: WHATSAPP + LGPD -->
+          <!-- ETAPA 3: E-MAIL -->
           <div class="form-step" data-step="3">
             <div class="form-group">
-              <label for="aulao-phone">Seu número de WhatsApp com DDD <span class="required">*</span></label>
-              <input type="tel" id="aulao-phone" name="phone" class="form-control" placeholder="(81) 99999-9999" autocomplete="tel" maxlength="20" />
-              <span class="form-error-msg" id="err-aulao-phone" role="alert">Informe um WhatsApp válido com DDD.</span>
+              <label for="aulao-email">Qual é o seu melhor e-mail? <span class="required">*</span></label>
+              <input type="email" id="aulao-email" name="email" class="form-control" placeholder="seu@email.com" autocomplete="email" maxlength="200" />
+              <span class="form-error-msg" id="err-aulao-email" role="alert">Por favor, informe um e-mail válido.</span>
+            </div>
+            <div class="step-actions step-actions--split">
+              <button type="button" class="btn btn--ghost-dark" id="prev-3">← Voltar</button>
+              <button type="button" class="btn btn--primary btn--lg" id="next-3" style="flex:1;justify-content:center;">CONTINUAR →</button>
+            </div>
+          </div>
+
+          <!-- ETAPA 4: QUAL AULA QUER IR (SSA 1 OU SSA 2) -->
+          <div class="form-step" data-step="4">
+            <div class="form-group">
+              <label>Você quer assistir à aula de qual SSA? <span class="required">*</span></label>
+              <div class="choice-grid" id="choice-aulao-ssa">
+                <button type="button" class="choice-card" data-value="ssa_1">
+                  <span class="choice-card__title">Aulão SSA 1</span>
+                  <span class="choice-card__sub">Preparação exclusiva e direcionada para o SSA 1 (1º ano)</span>
+                </button>
+                <button type="button" class="choice-card" data-value="ssa_2">
+                  <span class="choice-card__title">Aulão SSA 2</span>
+                  <span class="choice-card__sub">Preparação exclusiva e direcionada para o SSA 2 (2º ano)</span>
+                </button>
+              </div>
+              <span class="form-error-msg" id="err-aulao-ssa" role="alert">Selecione se deseja participar do SSA 1 ou SSA 2.</span>
+            </div>
+            <div class="step-actions step-actions--split">
+              <button type="button" class="btn btn--ghost-dark" id="prev-4">← Voltar</button>
+              <button type="button" class="btn btn--primary btn--lg" id="next-4" style="flex:1;justify-content:center;">CONTINUAR →</button>
+            </div>
+          </div>
+
+          <!-- ETAPA 5: HORÁRIO DA TURMA + LGPD -->
+          <div class="form-step" data-step="5">
+            <div class="form-group">
+              <label>Qual horário de aula você prefere? <span class="required">*</span></label>
+              <div class="choice-grid" id="choice-aulao-schedule"></div>
+              <span class="form-error-msg" id="err-aulao-schedule" role="alert">Selecione um horário disponível para continuar.</span>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-top:1.25rem;">
               <div class="checkbox-group">
-                <input type="checkbox" id="aulao-privacy" name="privacy" />
+                <input type="checkbox" id="aulao-privacy" name="privacy" checked />
                 <label for="aulao-privacy">
                   Concordo com a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
                   e os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a>.
@@ -171,9 +214,9 @@
             </div>
 
             <div class="step-actions step-actions--split">
-              <button type="button" class="btn btn--ghost-dark" id="prev-3">← Voltar</button>
+              <button type="button" class="btn btn--ghost-dark" id="prev-5">← Voltar</button>
               <button type="submit" class="btn btn--primary btn--lg" id="submit-btn" style="flex:1;justify-content:center;">
-                <span class="btn-text">GARANTIR VAGA NO WHATSAPP</span>
+                <span class="btn-text">GARANTIR MEU INGRESSO NO WHATSAPP</span>
                 <span class="spinner spinner--dark" style="display:none;" id="submit-spinner"></span>
               </button>
             </div>
