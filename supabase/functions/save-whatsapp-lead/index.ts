@@ -81,7 +81,8 @@ serve(async (req: Request) => {
     const origin = String(body.origin ?? "whatsapp").trim().toLowerCase();
     const funnelId = String(body.funnel_id ?? (origin === "aulao" ? "funil-aulao" : "funil-whatsapp")).trim();
     const entryPage = String(body.entry_page ?? (origin === "aulao" ? "/funil-aulao" : "/funil-captacao-whatsapp")).trim();
-    const campaignId = body.campaign_id ? String(body.campaign_id).trim() : null;
+    const rawCampaignId = body.campaign_id ? String(body.campaign_id).trim() : null;
+    const campaignId = (rawCampaignId && rawCampaignId !== "null" && rawCampaignId !== "undefined" && rawCampaignId !== "") ? rawCampaignId : null;
     const privacyConsent = Boolean(body.privacy_consent);
 
     // Segmentation fields
@@ -183,7 +184,7 @@ serve(async (req: Request) => {
 
       if (updateErr) {
         console.error("Lead update error:", updateErr);
-        return reply({ error: "Erro ao atualizar cadastro." }, 500);
+        return reply({ error: "Erro ao atualizar cadastro: " + (updateErr?.message || "") }, 500);
       }
 
       return reply({ ok: true, lead_id: existingLead.id, updated: true });
@@ -215,7 +216,7 @@ serve(async (req: Request) => {
 
     if (insertErr || !insertedLead) {
       console.error("Lead insert error:", insertErr);
-      return reply({ error: "Erro ao registrar cadastro." }, 500);
+      return reply({ error: "Erro ao registrar cadastro: " + (insertErr?.message || "") }, 500);
     }
 
     return reply({ ok: true, lead_id: insertedLead.id, updated: false });

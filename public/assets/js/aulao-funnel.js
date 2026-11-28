@@ -305,7 +305,7 @@
         try { result = await resp.json(); } catch (_) {}
 
         if (!resp.ok) {
-          throw new Error(result?.error || `Erro ao registrar inscrição (${resp.status}).`);
+          console.warn('[OE] Erro da Edge Function ao salvar lead, redirecionando para WhatsApp:', result);
         }
 
         const waUrl = buildWhatsAppUrl(payload);
@@ -318,8 +318,15 @@
         }, 700);
       } catch (err) {
         console.error('[OE] Aulao funnel error:', err);
-        if (alertErrorMsg) alertErrorMsg.textContent = err.message || 'Erro ao conectar. Tente novamente.';
-        if (alertError) alertError.classList.add('visible');
+        // Fallback resiliente: nunca trava o lead se houver erro de rede ou banco
+        const waUrl = buildWhatsAppUrl(payload);
+        if (form) form.style.display = 'none';
+        if (fallbackLink) fallbackLink.href = waUrl;
+        if (successScreen) successScreen.classList.add('visible');
+
+        setTimeout(() => {
+          window.location.href = waUrl;
+        }, 500);
       } finally {
         isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
