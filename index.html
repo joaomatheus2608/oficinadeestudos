@@ -2,10 +2,16 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=/funil-captacao-whatsapp">
   <title>Oficina de Estudos</title>
   <script>
-    window.location.replace("/funil-captacao-whatsapp");
+    (function() {
+      var host = window.location.hostname || '';
+      if (host.indexOf('aulao.') === 0) {
+        window.location.replace("/funil-aulao");
+      } else {
+        window.location.replace("/funil-captacao-whatsapp");
+      }
+    })();
   </script>
 </head>
 <body>

@@ -628,13 +628,27 @@ p { font-size: 1rem; }
 .animate-fadein { animation: fadeInUp .5s ease both; }
 .animate-fadein-delay-2 { animation-delay: .18s; }
 
-/* ---- 5-Step WhatsApp Timeline & Choice Cards ---- */
+/* ---- 6-Step WhatsApp Timeline & Choice Cards ---- */
 .wa-timeline__track {
-  left: 10%;
-  right: 10%;
+  left: 8.33%;
+  right: 8.33%;
 }
 .wa-timeline__steps {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr) !important;
+}
+.wa-timeline__steps .timeline__label {
+  font-size: .68rem;
+  letter-spacing: -.02em;
+}
+@media (max-width: 480px) {
+  .wa-timeline__steps .timeline__label {
+    display: none;
+  }
+  .wa-timeline__steps .timeline__dot {
+    width: 28px;
+    height: 28px;
+    font-size: .78rem;
+  }
 }
 .choice-grid {
   display: grid;
