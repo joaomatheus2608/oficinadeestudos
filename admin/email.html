@@ -583,7 +583,9 @@
 
       if (isActive) {
         // Deactivate all other email campaigns first
-        await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).or('type.eq.email,type.is.null').neq('id', editingId || '__none__');
+        let deact = sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).or('type.eq.email,type.is.null');
+        if (editingId) deact = deact.neq('id', editingId);
+        await deact;
       }
 
       let error;

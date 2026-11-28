@@ -495,7 +495,9 @@
 
       if (isActive) {
         // Deactivate all other aulão campaigns first
-        await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).eq('type', 'aulao').neq('id', editingId || '__none__');
+        let deact = sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).eq('type', 'aulao');
+        if (editingId) deact = deact.neq('id', editingId);
+        await deact;
       }
 
       let error;
