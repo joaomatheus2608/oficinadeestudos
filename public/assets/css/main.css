@@ -193,15 +193,12 @@ p { font-size: 1rem; }
   font-size: clamp(2.1rem, 4.8vw, 3.4rem);
   letter-spacing: -.01em;
 }
-/* Signature 3D display text style com sombra e contorno refinado */
+/* Display text style limpo e sólido */
 .hero__title-3d {
   display: inline-block;
   color: var(--white);
-  -webkit-text-stroke: 1.5px var(--blue-deep);
-  text-shadow:
-    3px 3px 0 var(--orange),
-    5px 5px 0 var(--orange-dark),
-    8px 8px 16px rgba(0, 0, 0, .7);
+  font-weight: 900;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, .45);
 }
 .hero__desc {
   color: rgba(255, 255, 255, .92);

@@ -103,7 +103,7 @@
       `E-mail: ${payload.email}`,
       `WhatsApp: ${payload.phone}`,
       '',
-      'Gostaria de confirmar minha inscrição e receber o link de acesso!',
+      'Gostaria de confirmar minha inscrição e receber o meu ingresso para as aulas abertas!',
     ].join('\n');
 
     return `https://wa.me/${dest}?text=${encodeURIComponent(msg)}`;
