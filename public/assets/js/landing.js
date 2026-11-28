@@ -64,6 +64,8 @@
         .from('campaigns')
         .select('id, name, title, description, image_url, material_url, email_subject, email_content')
         .eq('is_active', true)
+        .or('type.eq.email,type.is.null')
+        .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
 

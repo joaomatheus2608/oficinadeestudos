@@ -21,9 +21,6 @@
     ssa: [
       { value: 'ssa_1', label: 'SSA 1' },
       { value: 'ssa_2', label: 'SSA 2' },
-      { value: '1_ano', label: '1º ano' },
-      { value: '2_ano', label: '2º ano' },
-      { value: '3_ano', label: '3º ano' },
     ],
   };
 
@@ -157,7 +154,7 @@
 
   function goToStep(step) {
     state.step = step;
-    const total = 6;
+    const total = 5;
     document.querySelectorAll('.form-step').forEach((el) => {
       el.classList.toggle('active', Number(el.dataset.step) === step);
     });
@@ -222,13 +219,20 @@
 
   function buildRedirectUrl(payload) {
     const dest = String(APP_CONFIG.whatsappDestinationNumber || '').replace(/\D/g, '');
+    const isSSA = payload.interest === 'ssa';
     const msg = [
       `Olá! Meu nome é ${payload.name}.`,
       '',
       `Tenho interesse no ${payload.interest.toUpperCase()}.`,
-      `Ano/Etapa: ${YEAR_LABELS[payload.school_year_2027] || payload.school_year_2027}.`,
-      payload.class_schedule ? `Horário preferencial: ${SCHEDULE_LABELS[payload.class_schedule] || payload.class_schedule}.` : '',
-      `Modalidade: ${MODALITY_LABELS[payload.modality] || payload.modality}.`,
+      isSSA
+        ? `Etapa: ${YEAR_LABELS[payload.school_year_2027] || payload.school_year_2027}.`
+        : `Ano escolar: ${YEAR_LABELS[payload.school_year_2027] || payload.school_year_2027}.`,
+      isSSA && payload.class_schedule
+        ? `Horário preferencial: ${SCHEDULE_LABELS[payload.class_schedule] || payload.class_schedule}.`
+        : '',
+      !isSSA && payload.modality
+        ? `Modalidade: ${MODALITY_LABELS[payload.modality] || payload.modality}.`
+        : '',
       `Rede de ensino: ${NETWORK_LABELS[payload.school_network] || payload.school_network}.`,
       '',
       'Gostaria de saber mais sobre as turmas e matrícula!',
@@ -273,12 +277,13 @@
         state.interest = val;
         state.school_year_2027 = '';
         state.class_schedule = '';
+        state.modality = '';
         state.school_network = '';
       }
       errInterest?.classList.remove('visible');
     });
 
-    // Step 5 choice: Online / Presencial
+    // Step 4 choice: Online / Presencial (apenas no caminho ENEM)
     setupStaticChoices('choice-modality', (val) => {
       state.modality = val;
       errModality?.classList.remove('visible');
@@ -296,11 +301,19 @@
         return;
       }
       const labelYear = document.getElementById('label-choice-year');
-      if (labelYear) {
-        labelYear.innerHTML = state.interest === 'ssa'
-          ? 'Qual etapa do SSA você vai fazer? <span class="required">*</span>'
-          : 'Qual será seu ano na escola em 2027? <span class="required">*</span>';
+      const step3Label = document.getElementById('timeline-step-3-label');
+      const step4Label = document.getElementById('timeline-step-4-label');
+
+      if (state.interest === 'ssa') {
+        if (labelYear) labelYear.innerHTML = 'Você quer se preparar para qual SSA? <span class="required">*</span>';
+        if (step3Label) step3Label.textContent = 'Etapa';
+        if (step4Label) step4Label.textContent = 'Horário';
+      } else {
+        if (labelYear) labelYear.innerHTML = 'Qual será seu ano na escola em 2027? <span class="required">*</span>';
+        if (step3Label) step3Label.textContent = 'Ano';
+        if (step4Label) step4Label.textContent = 'Modalidade';
       }
+
       renderChoiceButtons('choice-year', YEAR_OPTIONS[state.interest], state.school_year_2027, (val) => {
         state.school_year_2027 = val;
         errYear?.classList.remove('visible');
@@ -318,34 +331,46 @@
         errYear?.classList.add('visible');
         return;
       }
-      // Populate schedule choices based on selected year/etapa
-      const scheduleOptions = SCHEDULE_OPTIONS[state.school_year_2027] || SCHEDULE_OPTIONS.default;
-      renderChoiceButtons('choice-schedule', scheduleOptions, state.class_schedule, (val) => {
-        state.class_schedule = val;
-        errSchedule?.classList.remove('visible');
-      });
+
+      const gSchedule = document.getElementById('group-step-4-schedule');
+      const gModality = document.getElementById('group-step-4-modality');
+
+      if (state.interest === 'ssa') {
+        // Mostra seleção de horários
+        if (gSchedule) gSchedule.style.display = '';
+        if (gModality) gModality.style.display = 'none';
+
+        const scheduleOptions = SCHEDULE_OPTIONS[state.school_year_2027] || SCHEDULE_OPTIONS.default;
+        renderChoiceButtons('choice-schedule', scheduleOptions, state.class_schedule, (val) => {
+          state.class_schedule = val;
+          errSchedule?.classList.remove('visible');
+        });
+      } else {
+        // Mostra seleção de modalidade (Online / Presencial)
+        if (gSchedule) gSchedule.style.display = 'none';
+        if (gModality) gModality.style.display = '';
+      }
+
       goToStep(4);
     });
 
     document.getElementById('wa-prev-4')?.addEventListener('click', () => goToStep(3));
     document.getElementById('wa-next-4')?.addEventListener('click', () => {
-      if (!state.class_schedule) {
-        errSchedule?.classList.add('visible');
-        return;
+      if (state.interest === 'ssa') {
+        if (!state.class_schedule) {
+          errSchedule?.classList.add('visible');
+          return;
+        }
+      } else {
+        if (!state.modality) {
+          errModality?.classList.add('visible');
+          return;
+        }
       }
       goToStep(5);
     });
 
     document.getElementById('wa-prev-5')?.addEventListener('click', () => goToStep(4));
-    document.getElementById('wa-next-5')?.addEventListener('click', () => {
-      if (!state.modality) {
-        errModality?.classList.add('visible');
-        return;
-      }
-      goToStep(6);
-    });
-
-    document.getElementById('wa-prev-6')?.addEventListener('click', () => goToStep(5));
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -355,9 +380,15 @@
       if (!validateStep1()) { goToStep(1); return; }
       if (!state.interest) { goToStep(2); errInterest?.classList.add('visible'); return; }
       if (!state.school_year_2027) { goToStep(3); errYear?.classList.add('visible'); return; }
-      if (!state.class_schedule) { goToStep(4); errSchedule?.classList.add('visible'); return; }
-      if (!state.modality) { goToStep(5); errModality?.classList.add('visible'); return; }
+
+      if (state.interest === 'ssa') {
+        if (!state.class_schedule) { goToStep(4); errSchedule?.classList.add('visible'); return; }
+      } else {
+        if (!state.modality) { goToStep(4); errModality?.classList.add('visible'); return; }
+      }
+
       if (!state.school_network) {
+        goToStep(5);
         errNetwork?.classList.add('visible');
         return;
       }
@@ -375,8 +406,8 @@
         email: fEmail.value.trim().toLowerCase(),
         interest: state.interest,
         school_year_2027: state.school_year_2027,
-        class_schedule: state.class_schedule,
-        modality: state.modality,
+        class_schedule: state.interest === 'ssa' ? state.class_schedule : null,
+        modality: state.interest === 'enem' ? state.modality : null,
         school_network: state.school_network,
         entry_page: window.location.pathname || '/funil-captacao-whatsapp',
         privacy_consent: true,

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funil WhatsApp — Painel Oficina de Estudos</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../public/assets/images/logo-blue.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>window.__ENV = { SUPABASE_URL: 'https://qliosdkejhnxybrluriw.supabase.co', SUPABASE_ANON_KEY: 'sb_publishable__JOFD8fFD995D2517MRJAQ_WTJlFi30' };</script>
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu administrativo">
+    <div class="sidebar__logo" style="justify-content:center;">
+      <img src="../public/assets/images/logo-white.png" alt="Oficina de Estudos" style="height:68px;width:auto;object-fit:contain;" />
+    </div>
+
+    <nav class="sidebar__nav">
+      <span class="nav-section-label">Funis de Captação</span>
+      <button class="nav-link active" onclick="location.href='whatsapp.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Funil WhatsApp
+      </button>
+      <button class="nav-link" onclick="location.href='aulao.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+        Funil Aulão
+      </button>
+      <button class="nav-link" onclick="location.href='email.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        Funil E-mail
+      </button>
+
+      <span class="nav-section-label" style="margin-top:.5rem;">Gestão Geral</span>
+      <button class="nav-link" onclick="location.href='index.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link" onclick="location.href='leads.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Todos os Leads
+      </button>
+      <button class="nav-link" onclick="location.href='sends.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Histórico de Envios
+      </button>
+      <span class="nav-section-label">Sistema</span>
+      <button class="nav-link" onclick="location.href='settings.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Configurações
+      </button>
+      <button class="nav-link" id="signout-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sair
+      </button>
+    </nav>
+    <div class="sidebar__footer"><strong id="sidebar-user-email">—</strong>Painel Administrativo</div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar__left">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div>
+          <div class="admin-topbar__title">Funil WhatsApp</div>
+          <div class="admin-topbar__subtitle">Respostas e contatos qualificados pelo questionário guiado</div>
+        </div>
+      </div>
+      <div class="admin-topbar__right">
+        <div class="topbar-user"><div class="topbar-user__avatar" id="user-avatar">?</div><span id="topbar-user-name">—</span></div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header__title">Leads — Funil WhatsApp</h1>
+          <p class="page-header__desc" id="leads-count-desc">Carregando…</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--outline" id="export-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group" style="flex:2;min-width:200px;">
+          <label>Buscar por nome, e-mail ou WhatsApp</label>
+          <input type="search" id="filter-search" placeholder="Digite para filtrar…" />
+        </div>
+        <div class="filter-group">
+          <label>Objetivo</label>
+          <select id="filter-interest">
+            <option value="">Todos</option>
+            <option value="enem">ENEM</option>
+            <option value="ssa">SSA</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Ano / Etapa</label>
+          <select id="filter-year">
+            <option value="">Todos</option>
+            <option value="ssa_1">SSA 1</option>
+            <option value="ssa_2">SSA 2</option>
+            <option value="concluiu">Concluiu EM</option>
+            <option value="1_ano">1º ano</option>
+            <option value="2_ano">2º ano</option>
+            <option value="3_ano">3º ano</option>
+            <option value="9_ano">9º ano</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Horário de Turma</label>
+          <select id="filter-schedule">
+            <option value="">Todos</option>
+            <option value="sabado_0830_1200">Sábado 08h30–12h (SSA 1)</option>
+            <option value="ter_qui_1845_2100">Ter/Qui 18h45–21h</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Modalidade</label>
+          <select id="filter-modality">
+            <option value="">Todas</option>
+            <option value="online">Online</option>
+            <option value="presencial">Presencial</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Rede</label>
+          <select id="filter-network">
+            <option value="">Todas</option>
+            <option value="publica">Pública</option>
+            <option value="particular">Particular</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Data de</label>
+          <input type="date" id="filter-date-from" />
+        </div>
+        <div class="filter-group">
+          <label>Data até</label>
+          <input type="date" id="filter-date-to" />
+        </div>
+        <div class="filter-group" style="align-self:flex-end;">
+          <button class="btn btn--ghost btn--sm" id="clear-filters-btn">Limpar</button>
+        </div>
+      </div>
+
+      <!-- Leads table -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Objetivo</th>
+                <th>Ano / Etapa</th>
+                <th>Horário de Turma</th>
+                <th>Modalidade</th>
+                <th>Rede</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody">
+              <tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--gray-text);">Carregando leads…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <div class="pagination__info">
+            Exibindo <span id="page-info-from">—</span>–<span id="page-info-to">—</span>
+            de <span id="page-info-total">—</span> leads do WhatsApp
+          </div>
+          <div class="pagination__controls" id="pagination-controls"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lead detail modal -->
+<div class="modal-overlay" id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="lead-modal-title">Detalhes do Lead — Funil WhatsApp</h2>
+      <button class="modal__close" id="lead-modal-close">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="lead-info-grid" id="lead-detail-grid"></div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--danger btn--sm" id="lead-delete-btn" style="margin-right:auto;">Excluir Lead (LGPD)</button>
+      <button class="btn btn--ghost" id="lead-modal-close2">Fechar</button>
+      <a id="lead-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn--blue" style="background:#25d366;border-color:#25d366;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/admin-utils.js"></script>
+<script>
+(async function() {
+  const session = await requireAuth();
+  if (!session) return;
+
+  document.getElementById('sidebar-user-email').textContent = session.user.email;
+  document.getElementById('topbar-user-name').textContent   = session.user.email.split('@')[0];
+  document.getElementById('user-avatar').textContent = session.user.email[0]?.toUpperCase();
+  initSidebar();
+
+  const sb = getSB();
+  const PAGE_SIZE = 20;
+  let allLeads    = [];
+  let filtered    = [];
+  let currentPage = 1;
+
+  const INTEREST_LABELS = { enem: 'ENEM', ssa: 'SSA' };
+  const YEAR_LABELS = {
+    ssa_1: 'SSA 1',
+    ssa_2: 'SSA 2',
+    concluiu: 'Concluiu EM',
+    '9_ano': '9º ano',
+    '1_ano': '1º ano',
+    '2_ano': '2º ano',
+    '3_ano': '3º ano',
+  };
+  const SCHEDULE_LABELS = {
+    sabado_0830_1200: 'Sábado (08h30–12h)',
+    ter_qui_1845_2100: 'Ter/Qui (18h45–21h)',
+  };
+  const MODALITY_LABELS = { online: 'Online', presencial: 'Presencial' };
+  const NETWORK_LABELS = { publica: 'Pública', particular: 'Particular' };
+
+  // ---- Load leads (origin = 'whatsapp') ----
+  async function loadLeads() {
+    const { data, error } = await sb
+      .from('leads')
+      .select('id, name, email, phone, created_at, campaign_id, privacy_consent, origin, entry_page, funnel_id, interest, school_year_2027, class_schedule, modality, school_network')
+      .eq('origin', 'whatsapp')
+      .order('created_at', { ascending: false });
+
+    if (error) { toast('Erro ao carregar leads: ' + error.message, 'error'); return; }
+    allLeads = data || [];
+    applyFilters();
+  }
+
+  // ---- Filters ----
+  function applyFilters() {
+    const search   = document.getElementById('filter-search').value.toLowerCase().trim();
+    const interest = document.getElementById('filter-interest').value;
+    const year     = document.getElementById('filter-year').value;
+    const schedule = document.getElementById('filter-schedule').value;
+    const modality = document.getElementById('filter-modality').value;
+    const network  = document.getElementById('filter-network').value;
+    const dateFrom = document.getElementById('filter-date-from').value;
+    const dateTo   = document.getElementById('filter-date-to').value;
+
+    filtered = allLeads.filter(l => {
+      const matchSearch   = !search || l.name.toLowerCase().includes(search) || (l.email && l.email.toLowerCase().includes(search)) || (l.phone && l.phone.includes(search));
+      const matchInterest = !interest || l.interest === interest;
+      const matchYear     = !year || l.school_year_2027 === year;
+      const matchSchedule = !schedule || l.class_schedule === schedule;
+      const matchModality = !modality || l.modality === modality;
+      const matchNetwork  = !network || l.school_network === network;
+      const created       = new Date(l.created_at);
+      const matchFrom     = !dateFrom || created >= new Date(dateFrom);
+      const matchTo       = !dateTo   || created <= new Date(dateTo + 'T23:59:59');
+      return matchSearch && matchInterest && matchYear && matchSchedule && matchModality && matchNetwork && matchFrom && matchTo;
+    });
+
+    document.getElementById('leads-count-desc').textContent = `${filtered.length} lead${filtered.length !== 1 ? 's' : ''} encontrado${filtered.length !== 1 ? 's' : ''}`;
+    currentPage = 1;
+    renderPage();
+  }
+
+  function renderPage() {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end   = Math.min(start + PAGE_SIZE, filtered.length);
+    const page  = filtered.slice(start, end);
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
+
+    document.getElementById('page-info-from').textContent  = total ? start + 1 : 0;
+    document.getElementById('page-info-to').textContent    = end;
+    document.getElementById('page-info-total').textContent = total;
+
+    const tbody = document.getElementById('leads-tbody');
+    if (!page.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--gray-text);">Nenhum lead encontrado no Funil WhatsApp.</td></tr>';
+    } else {
+      tbody.innerHTML = page.map(l => {
+        const rawPhone = (l.phone || '').replace(/\D/g, '');
+        const waMsg = encodeURIComponent(`Olá ${l.name}! Tudo bem? Vi que você preencheu o questionário da Oficina de Estudos.`);
+        const waLink = rawPhone ? `https://wa.me/55${rawPhone}?text=${waMsg}` : '#';
+        const objText = INTEREST_LABELS[l.interest] || l.interest || '—';
+        const yearText = YEAR_LABELS[l.school_year_2027] || l.school_year_2027 || '—';
+        const schedText = SCHEDULE_LABELS[l.class_schedule] || l.class_schedule || '—';
+        const modText = MODALITY_LABELS[l.modality] || l.modality || '—';
+        const netText = NETWORK_LABELS[l.school_network] || l.school_network || '—';
+
+        return `
+        <tr>
+          <td>
+            <div style="font-weight:600;color:var(--gray-dark);">${escapeHtml(l.name)}</div>
+            <div style="font-size:.78rem;color:var(--gray-text);">${escapeHtml(l.email || '—')}</div>
+            <div style="font-size:.78rem;color:var(--blue);font-weight:500;">${escapeHtml(l.phone || '—')}</div>
+          </td>
+          <td><span style="font-weight:700;color:var(--blue-deep);background:#e6f0fa;padding:.2em .6em;border-radius:4px;font-size:.78rem;">${objText}</span></td>
+          <td><span style="font-size:.84rem;font-weight:600;color:var(--gray-dark);">${yearText}</span></td>
+          <td><span style="font-size:.82rem;color:var(--gray-dark);">${schedText}</span></td>
+          <td><span style="font-size:.82rem;color:var(--gray-dark);">${modText}</span></td>
+          <td><span style="font-size:.82rem;color:var(--gray-dark);">${netText}</span></td>
+          <td style="font-size:.8rem;color:var(--gray-text);white-space:nowrap;">${fmtDate(l.created_at)}</td>
+          <td>
+            <div style="display:flex;gap:.35rem;align-items:center;">
+              ${rawPhone ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn--sm btn--primary" title="Abrir conversa no WhatsApp" style="padding:.28rem .55rem;background:#25d366;border-color:#25d366;">WhatsApp</a>` : ''}
+              <button class="btn btn--ghost btn--sm" onclick="showLead('${l.id}')" title="Ver detalhes">Ver</button>
+              <button class="btn btn--ghost btn--sm" style="color:var(--danger);" onclick="deleteLead('${l.id}')" title="Excluir">✕</button>
+            </div>
+          </td>
+        </tr>
+      `}).join('');
+    }
+
+    renderPagination(totalPages);
+  }
+
+  function renderPagination(totalPages) {
+    const el = document.getElementById('pagination-controls');
+    if (totalPages <= 1) { el.innerHTML = ''; return; }
+    let html = `<button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">‹</button>`;
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1) {
+        html += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+      } else if (Math.abs(p - currentPage) === 2) {
+        html += `<span class="page-ellipsis">…</span>`;
+      }
+    }
+    html += `<button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">›</button>`;
+    el.innerHTML = html;
+  }
+
+  window.goToPage = p => { currentPage = p; renderPage(); };
+
+  // ---- Modal detail ----
+  let currentModalLeadId = null;
+  window.showLead = function(id) {
+    const l = allLeads.find(x => x.id === id);
+    if (!l) return;
+    currentModalLeadId = id;
+
+    const rawPhone = (l.phone || '').replace(/\D/g, '');
+    const waBtn = document.getElementById('lead-wa-btn');
+    if (rawPhone) {
+      const waMsg = encodeURIComponent(`Olá ${l.name}! Tudo bem? Vi seu cadastro na Oficina de Estudos.`);
+      waBtn.href = `https://wa.me/55${rawPhone}?text=${waMsg}`;
+      waBtn.style.display = '';
+    } else {
+      waBtn.style.display = 'none';
+    }
+
+    const grid = document.getElementById('lead-detail-grid');
+    grid.innerHTML = `
+      <div class="lead-info-item"><label>Nome</label><strong>${escapeHtml(l.name)}</strong></div>
+      <div class="lead-info-item"><label>E-mail</label><strong>${escapeHtml(l.email || '—')}</strong></div>
+      <div class="lead-info-item"><label>Telefone / WhatsApp</label><strong>${escapeHtml(l.phone || '—')}</strong></div>
+      <div class="lead-info-item"><label>Objetivo</label><strong>${INTEREST_LABELS[l.interest] || l.interest || '—'}</strong></div>
+      <div class="lead-info-item"><label>Ano / Etapa</label><strong>${YEAR_LABELS[l.school_year_2027] || l.school_year_2027 || '—'}</strong></div>
+      <div class="lead-info-item"><label>Horário de Turma</label><strong>${SCHEDULE_LABELS[l.class_schedule] || l.class_schedule || '—'}</strong></div>
+      <div class="lead-info-item"><label>Modalidade</label><strong>${MODALITY_LABELS[l.modality] || l.modality || '—'}</strong></div>
+      <div class="lead-info-item"><label>Rede de Ensino</label><strong>${NETWORK_LABELS[l.school_network] || l.school_network || '—'}</strong></div>
+      <div class="lead-info-item"><label>Origem</label><strong>Funil WhatsApp</strong></div>
+      <div class="lead-info-item"><label>Data de Inscrição</label><strong>${fmtDate(l.created_at)}</strong></div>
+      <div class="lead-info-item"><label>Consentimento LGPD</label><strong>${l.privacy_consent ? '✓ Confirmado' : 'Não registrado'}</strong></div>
+      <div class="lead-info-item"><label>ID</label><code style="font-size:.78rem;">${l.id}</code></div>
+    `;
+
+    document.getElementById('lead-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function closeLeadModal() {
+    document.getElementById('lead-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lead-modal-close').addEventListener('click', closeLeadModal);
+  document.getElementById('lead-modal-close2').addEventListener('click', closeLeadModal);
+
+  // ---- Delete Lead (LGPD) ----
+  window.deleteLead = async function(id) {
+    const l = allLeads.find(x => x.id === id);
+    if (!l) return;
+    if (!confirm(`Tem certeza que deseja excluir o lead "${l.name}"?\nEsta ação é irreversível (LGPD).`)) return;
+
+    const { error } = await sb.from('leads').delete().eq('id', id);
+    if (error) { toast('Erro ao excluir: ' + error.message, 'error'); return; }
+    toast('Lead excluído com sucesso.', 'success');
+    allLeads = allLeads.filter(x => x.id !== id);
+    applyFilters();
+  };
+
+  document.getElementById('lead-delete-btn').addEventListener('click', async () => {
+    if (currentModalLeadId) {
+      closeLeadModal();
+      await deleteLead(currentModalLeadId);
+    }
+  });
+
+  // ---- Export CSV ----
+  document.getElementById('export-btn').addEventListener('click', () => {
+    if (!filtered.length) { toast('Nenhum dado para exportar.', 'info'); return; }
+    const headers = ['Nome', 'E-mail', 'WhatsApp', 'Objetivo', 'Ano / Etapa', 'Horario Turma', 'Modalidade', 'Rede', 'Data'];
+    const rows = filtered.map(l => [
+      `"${(l.name || '').replace(/"/g, '""')}"`,
+      `"${(l.email || '').replace(/"/g, '""')}"`,
+      `"${(l.phone || '').replace(/"/g, '""')}"`,
+      `"${INTEREST_LABELS[l.interest] || l.interest || ''}"`,
+      `"${YEAR_LABELS[l.school_year_2027] || l.school_year_2027 || ''}"`,
+      `"${SCHEDULE_LABELS[l.class_schedule] || l.class_schedule || ''}"`,
+      `"${MODALITY_LABELS[l.modality] || l.modality || ''}"`,
+      `"${NETWORK_LABELS[l.school_network] || l.school_network || ''}"`,
+      `"${fmtDate(l.created_at)}"`,
+    ]);
+
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url  = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href  = url;
+    link.download = `leads_whatsapp_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast('CSV exportado com sucesso!', 'success');
+  });
+
+  // ---- Filter events ----
+  ['filter-search', 'filter-interest', 'filter-year', 'filter-schedule', 'filter-modality', 'filter-network', 'filter-date-from', 'filter-date-to'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', applyFilters);
+    el.addEventListener('change', applyFilters);
+  });
+
+  document.getElementById('clear-filters-btn').addEventListener('click', () => {
+    ['filter-search', 'filter-interest', 'filter-year', 'filter-schedule', 'filter-modality', 'filter-network', 'filter-date-from', 'filter-date-to'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    applyFilters();
+  });
+
+  function escapeHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  await loadLeads();
+})();
+</script>
+</body>
+</html>

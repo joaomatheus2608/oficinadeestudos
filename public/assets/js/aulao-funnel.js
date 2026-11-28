@@ -71,6 +71,8 @@
         .from('campaigns')
         .select('id, name, title, description, image_url')
         .eq('is_active', true)
+        .eq('type', 'aulao')
+        .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
 

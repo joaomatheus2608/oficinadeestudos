@@ -6,8 +6,9 @@
     { "source": "/admin/", "destination": "/admin/login.html", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/assets/(.*)", "destination": "/public/assets/$1" },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "has": [
         {
           "type": "host",

@@ -113,8 +113,11 @@ serve(async (req: Request) => {
       if (!interest || !VALID_INTERESTS.has(interest)) {
         return reply({ error: "Selecione um interesse válido (ENEM ou SSA)." }, 400);
       }
-      if (!modality) {
-        return reply({ error: "Selecione uma modalidade válida." }, 400);
+      if (interest === "enem" && !modality) {
+        return reply({ error: "Selecione uma modalidade válida (Online ou Presencial)." }, 400);
+      }
+      if (interest === "ssa" && !classSchedule) {
+        return reply({ error: "Selecione um horário de aula." }, 400);
       }
       if (!schoolNetwork) {
         return reply({ error: "Selecione uma rede de ensino válida." }, 400);

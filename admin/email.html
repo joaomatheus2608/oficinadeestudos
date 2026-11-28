@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campanhas — Painel Oficina de Estudos</title>
+  <title>Funil E-mail — Painel Oficina de Estudos</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="../public/assets/images/logo-blue.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,20 +14,49 @@
 </head>
 <body>
 <div class="admin-layout">
-  <!-- SIDEBAR (same structure, included inline for standalone pages) -->
-  <aside class="sidebar" id="sidebar">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu administrativo">
     <div class="sidebar__logo" style="justify-content:center;">
       <img src="../public/assets/images/logo-white.png" alt="Oficina de Estudos" style="height:68px;width:auto;object-fit:contain;" />
     </div>
+
     <nav class="sidebar__nav">
-      <span class="nav-section-label">Principal</span>
-      <button class="nav-link" data-page="index.html" onclick="location.href='index.html'"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</button>
-      <button class="nav-link active" data-page="campaigns.html" onclick="location.href='campaigns.html'"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>Campanhas</button>
-      <button class="nav-link" data-page="leads.html" onclick="location.href='leads.html'"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Leads</button>
-      <button class="nav-link" data-page="sends.html" onclick="location.href='sends.html'"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Histórico de Envios</button>
+      <span class="nav-section-label">Funis de Captação</span>
+      <button class="nav-link" onclick="location.href='whatsapp.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Funil WhatsApp
+      </button>
+      <button class="nav-link" onclick="location.href='aulao.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+        Funil Aulão
+      </button>
+      <button class="nav-link active" onclick="location.href='email.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        Funil E-mail
+      </button>
+
+      <span class="nav-section-label" style="margin-top:.5rem;">Gestão Geral</span>
+      <button class="nav-link" onclick="location.href='index.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link" onclick="location.href='leads.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Todos os Leads
+      </button>
+      <button class="nav-link" onclick="location.href='sends.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Histórico de Envios
+      </button>
       <span class="nav-section-label">Sistema</span>
-      <button class="nav-link" data-page="settings.html" onclick="location.href='settings.html'"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Configurações</button>
-      <button class="nav-link" id="signout-btn"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Sair</button>
+      <button class="nav-link" onclick="location.href='settings.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Configurações
+      </button>
+      <button class="nav-link" id="signout-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sair
+      </button>
     </nav>
     <div class="sidebar__footer"><strong id="sidebar-user-email">—</strong>Painel Administrativo</div>
   </aside>
@@ -37,7 +66,10 @@
     <div class="admin-topbar">
       <div class="admin-topbar__left">
         <button class="topbar-menu-btn" id="topbar-menu-btn"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-        <div><div class="admin-topbar__title">Campanhas</div><div class="admin-topbar__subtitle">Gerencie os materiais e campanhas ativas</div></div>
+        <div>
+          <div class="admin-topbar__title">Funil E-mail</div>
+          <div class="admin-topbar__subtitle">Campanhas de distribuição de materiais e e-books por e-mail</div>
+        </div>
       </div>
       <div class="admin-topbar__right">
         <div class="topbar-user">
@@ -50,13 +82,13 @@
     <div class="admin-content">
       <div class="page-header">
         <div>
-          <h1 class="page-header__title">Campanhas</h1>
-          <p class="page-header__desc">Crie e gerencie campanhas de distribuição de materiais gratuitos.</p>
+          <h1 class="page-header__title">Campanhas de E-mail (Materiais Gratuitos)</h1>
+          <p class="page-header__desc">Crie e gerencie campanhas que entregam materiais e e-books em PDF diretamente no e-mail do aluno via Resend.</p>
         </div>
         <div class="page-header__actions">
           <button class="btn btn--blue" id="new-campaign-btn">
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Nova Campanha
+            Nova Campanha de E-mail
           </button>
         </div>
       </div>
@@ -64,7 +96,7 @@
       <!-- Active campaign banner -->
       <div id="active-campaign-banner" style="display:none;" class="alert alert--success" style="margin-bottom:1.5rem;">
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>Campanha ativa na landing page: <strong id="active-campaign-name">—</strong></span>
+        <span>Campanha ativa na landing page de materiais: <strong id="active-campaign-name">—</strong></span>
       </div>
 
       <!-- Campaigns grid -->
@@ -79,7 +111,7 @@
 <div class="modal-overlay" id="campaign-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal modal--lg">
     <div class="modal__header">
-      <h2 class="modal__title" id="modal-title">Nova Campanha</h2>
+      <h2 class="modal__title" id="modal-title">Nova Campanha de E-mail</h2>
       <button class="modal__close" id="modal-close" aria-label="Fechar">
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -177,7 +209,7 @@
     <div class="modal__footer">
       <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
       <button class="btn btn--blue" id="modal-save">
-        <span id="modal-save-text">Salvar Campanha</span>
+        <span id="modal-save-text">Salvar Campanha de E-mail</span>
         <span class="spinner" id="modal-spinner" style="display:none;"></span>
       </button>
     </div>
@@ -237,11 +269,11 @@
 
   let leadCounts = {};
 
-  // ---- Load campaigns ----
+  // ---- Load campaigns (filter type = 'email' or null) ----
   async function loadCampaigns() {
     const [{ data, error }, { data: leadsData }] = await Promise.all([
-      sb.from('campaigns').select('*').order('created_at', { ascending: false }),
-      sb.from('leads').select('campaign_id'),
+      sb.from('campaigns').select('*').or('type.eq.email,type.is.null').order('created_at', { ascending: false }),
+      sb.from('leads').select('campaign_id').or('origin.eq.email,origin.is.null'),
     ]);
     if (error) { toast('Erro ao carregar campanhas: ' + error.message, 'error'); return; }
     campaigns = data || [];
@@ -266,8 +298,8 @@
     if (!campaigns.length) {
       grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
         <div class="empty-state__icon"><svg width="56" height="56" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg></div>
-        <h3 class="empty-state__title">Nenhuma campanha criada</h3>
-        <p class="empty-state__desc">Clique em "Nova Campanha" para começar.</p>
+        <h3 class="empty-state__title">Nenhuma campanha de e-mail criada</h3>
+        <p class="empty-state__desc">Clique em "Nova Campanha de E-mail" para começar.</p>
       </div>`;
       return;
     }
@@ -292,7 +324,7 @@
           </div>
         </div>
         <div class="campaign-card__footer">
-          <a href="leads.html?campaign=${c.id}" class="btn btn--sm btn--primary" style="margin-right:auto;">Ver Leads (${count})</a>
+          <a href="leads.html?origin=email&campaign=${c.id}" class="btn btn--sm btn--primary" style="margin-right:auto;">Ver Leads (${count})</a>
           ${!c.is_active ? `<button class="btn btn--sm btn--outline" onclick="activateCampaign('${c.id}')">Ativar</button>` : `<button class="btn btn--sm btn--ghost" onclick="deactivateCampaign('${c.id}')">Desativar</button>`}
           <button class="btn btn--sm btn--ghost" onclick="editCampaign('${c.id}')">Editar</button>
           <button class="btn btn--sm btn--danger" onclick="deleteCampaign('${c.id}')" title="Excluir campanha">Excluir</button>
@@ -307,7 +339,7 @@
   const modalAlert = document.getElementById('modal-alert');
   const modalAlertMsg = document.getElementById('modal-alert-msg');
 
-  function openModal(title = 'Nova Campanha') {
+  function openModal(title = 'Nova Campanha de E-mail') {
     modalTitle.textContent = title;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -334,7 +366,7 @@
   }
   function hideModalAlert() { modalAlert.style.display = 'none'; }
 
-  document.getElementById('new-campaign-btn').addEventListener('click', () => { editingId = null; openModal('Nova Campanha'); });
+  document.getElementById('new-campaign-btn').addEventListener('click', () => { editingId = null; openModal('Nova Campanha de E-mail'); });
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('modal-cancel').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
@@ -366,16 +398,16 @@
       document.getElementById('image-preview').style.display = '';
       document.getElementById('image-upload-area').style.display = 'none';
     }
-    openModal('Editar Campanha');
+    openModal('Editar Campanha de E-mail');
   };
 
   // ---- Activate / Deactivate ----
   window.activateCampaign = async function(id) {
-    // Deactivate all, then activate selected
-    const { error: e1 } = await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).neq('id', id);
+    // Deactivate all other email campaigns, then activate selected
+    const { error: e1 } = await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).or('type.eq.email,type.is.null').neq('id', id);
     const { error: e2 } = await sb.from('campaigns').update({ is_active: true,  updated_at: new Date().toISOString() }).eq('id', id);
-    if (e1 || e2) { toast('Erro ao ativar campanha', 'error'); return; }
-    toast('Campanha ativada com sucesso!', 'success');
+    if (e1 || e2) { toast('Erro ao ativar campanha: ' + (e1?.message || e2?.message), 'error'); return; }
+    toast('Campanha de E-mail ativada com sucesso!', 'success');
     await loadCampaigns();
   };
 
@@ -412,7 +444,6 @@
       return;
     }
 
-    // Best-effort cleanup of stored files
     try {
       if (c.image_url?.includes('/campaign-images/')) {
         const imgPath = c.image_url.split('/campaign-images/').pop();
@@ -503,7 +534,7 @@
       showModalAlert('Preencha todos os campos obrigatórios.'); return;
     }
     if (!editingId && !document.getElementById('c-material').files[0] && !materialUrl) {
-      showModalAlert('Faça upload do arquivo do material.'); return;
+      showModalAlert('Faça upload do arquivo do material (PDF).'); return;
     }
 
     const saveBtn = document.getElementById('modal-save');
@@ -512,7 +543,6 @@
     saveBtn.disabled = true; saveTxt.textContent = 'Otimizando arquivos…'; saveSpinner.style.display = '';
 
     try {
-      // Upload image if selected (auto-compressed)
       let imgFile = document.getElementById('c-image').files[0];
       if (imgFile) {
         imgFile = await compressImageFile(imgFile);
@@ -520,17 +550,16 @@
         imageUrl = await uploadFile(imgFile, 'campaign-images', imgPath);
       }
 
-      // Upload material if selected (auto-optimized if PDF)
       let matFile = document.getElementById('c-material').files[0];
       if (matFile) {
         matFile = await optimizePdfFile(matFile);
-        const maxBytes = 10 * 1024 * 1024; // 10 MB safety cap
+        const maxBytes = 10 * 1024 * 1024;
         if (matFile.size > maxBytes) {
-          showModalAlert('O arquivo excede 10 MB mesmo após otimização. Comprima o PDF antes de enviar (ex.: iLovePDF) para economizar banda.');
+          showModalAlert('O arquivo excede 10 MB mesmo após otimização. Comprima o PDF antes de enviar.');
           return;
         }
         if (matFile.size > 2 * 1024 * 1024) {
-          toast('Aviso: arquivo acima de 2 MB. Recomenda-se comprimir imagens internas se houver muitos acessos.', 'warning', 5000);
+          toast('Aviso: arquivo acima de 2 MB.', 'warning', 5000);
         }
         saveTxt.textContent = 'Salvando…';
         const matPath = `campaigns/${Date.now()}_${matFile.name.replace(/[^a-zA-Z0-9._-]/g,'')}`;
@@ -539,7 +568,10 @@
       saveTxt.textContent = 'Salvando…';
 
       const payload = {
-        name, title, description: desc,
+        name,
+        title,
+        description: desc,
+        type: 'email',
         email_subject: emailSubject,
         email_content: emailContent,
         is_active: isActive,
@@ -550,8 +582,8 @@
       };
 
       if (isActive) {
-        // Deactivate all others first
-        await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).neq('id', editingId || '__none__');
+        // Deactivate all other email campaigns first
+        await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).or('type.eq.email,type.is.null').neq('id', editingId || '__none__');
       }
 
       let error;
@@ -564,13 +596,13 @@
 
       if (error) { showModalAlert('Erro ao salvar: ' + error.message); return; }
 
-      toast(editingId ? 'Campanha atualizada!' : 'Campanha criada!', 'success');
+      toast(editingId ? 'Campanha de E-mail atualizada!' : 'Campanha de E-mail criada!', 'success');
       closeModal();
       await loadCampaigns();
     } catch (err) {
       showModalAlert('Erro ao fazer upload: ' + err.message);
     } finally {
-      saveBtn.disabled = false; saveTxt.textContent = 'Salvar Campanha'; saveSpinner.style.display = 'none';
+      saveBtn.disabled = false; saveTxt.textContent = 'Salvar Campanha de E-mail'; saveSpinner.style.display = 'none';
     }
   });
 

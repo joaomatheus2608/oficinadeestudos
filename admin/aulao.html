@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funil Aulão — Painel Oficina de Estudos</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../public/assets/images/logo-blue.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>window.__ENV = { SUPABASE_URL: 'https://qliosdkejhnxybrluriw.supabase.co', SUPABASE_ANON_KEY: 'sb_publishable__JOFD8fFD995D2517MRJAQ_WTJlFi30' };</script>
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu administrativo">
+    <div class="sidebar__logo" style="justify-content:center;">
+      <img src="../public/assets/images/logo-white.png" alt="Oficina de Estudos" style="height:68px;width:auto;object-fit:contain;" />
+    </div>
+
+    <nav class="sidebar__nav">
+      <span class="nav-section-label">Funis de Captação</span>
+      <button class="nav-link" onclick="location.href='whatsapp.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Funil WhatsApp
+      </button>
+      <button class="nav-link active" onclick="location.href='aulao.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+        Funil Aulão
+      </button>
+      <button class="nav-link" onclick="location.href='email.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        Funil E-mail
+      </button>
+
+      <span class="nav-section-label" style="margin-top:.5rem;">Gestão Geral</span>
+      <button class="nav-link" onclick="location.href='index.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link" onclick="location.href='leads.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Todos os Leads
+      </button>
+      <button class="nav-link" onclick="location.href='sends.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Histórico de Envios
+      </button>
+      <span class="nav-section-label">Sistema</span>
+      <button class="nav-link" onclick="location.href='settings.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Configurações
+      </button>
+      <button class="nav-link" id="signout-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sair
+      </button>
+    </nav>
+    <div class="sidebar__footer"><strong id="sidebar-user-email">—</strong>Painel Administrativo</div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar__left">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div>
+          <div class="admin-topbar__title">Funil Aulão</div>
+          <div class="admin-topbar__subtitle">Gerencie os temas e a Hero Section de aulao.oficinadeestudos.com</div>
+        </div>
+      </div>
+      <div class="admin-topbar__right">
+        <div class="topbar-user">
+          <div class="topbar-user__avatar" id="user-avatar">?</div>
+          <span id="topbar-user-name">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header__title">Campanhas de Aulão</h1>
+          <p class="page-header__desc">Altere o título, a descrição e a foto da Hero Section para cada novo Aulão temático. Os inscritos caem direto no WhatsApp da Oficina.</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--blue" id="new-campaign-btn">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Nova Campanha de Aulão
+          </button>
+        </div>
+      </div>
+
+      <!-- Active campaign banner -->
+      <div id="active-campaign-banner" style="display:none;" class="alert alert--success" style="margin-bottom:1.5rem;">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Campanha ativa no Aulão: <strong id="active-campaign-name">—</strong></span>
+      </div>
+
+      <!-- Campaigns grid -->
+      <div id="campaigns-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 300px),1fr));gap:1.25rem;">
+        <div style="text-align:center;padding:3rem;color:var(--gray-text);">Carregando campanhas…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CAMPAIGN MODAL ===== -->
+<div class="modal-overlay" id="campaign-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal modal--lg">
+    <div class="modal__header">
+      <h2 class="modal__title" id="modal-title">Nova Campanha de Aulão</h2>
+      <button class="modal__close" id="modal-close" aria-label="Fechar">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div id="modal-alert" class="alert alert--error" style="display:none;margin-bottom:1rem;" role="alert">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="modal-alert-msg"></span>
+      </div>
+      <form id="campaign-form" class="admin-form" novalidate>
+        <input type="hidden" id="campaign-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name">Nome interno da campanha <span class="required">*</span></label>
+            <input type="text" id="c-name" class="form-control" placeholder="Ex.: Aulão SSA 1 e 2 — Dezembro" maxlength="120" />
+          </div>
+          <div class="form-group">
+            <label for="c-title">Título da Hero Section (público) <span class="required">*</span></label>
+            <input type="text" id="c-title" class="form-control" placeholder="Ex.: GARANTA SUA VAGA NO AULÃO" maxlength="200" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="c-desc">Descrição / Subtítulo da Hero Section <span class="required">*</span></label>
+          <textarea id="c-desc" class="form-control" rows="3" placeholder="Ex.: Participe do nosso Aulão exclusivo! Cadastre-se em segundos e receba todos os detalhes e links de acesso direto no seu WhatsApp."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Status da campanha</label>
+            <div class="toggle-wrap" style="margin-top:.6rem;">
+              <label class="toggle">
+                <input type="checkbox" id="c-active" />
+                <span class="toggle__slider"></span>
+              </label>
+              <span id="c-active-label" style="font-size:.88rem;color:var(--gray-text);">Inativa</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Proteção Anti-Flood</label>
+            <div class="toggle-wrap" style="margin-top:.6rem;">
+              <label class="toggle">
+                <input type="checkbox" id="c-block-duplicates" checked />
+                <span class="toggle__slider"></span>
+              </label>
+              <span style="font-size:.86rem;color:var(--gray-text);">Bloquear e-mail ou WhatsApp repetido nesta campanha</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Imagem de destaque da Hero Section</label>
+          <div class="file-upload-area" id="image-upload-area">
+            <input type="file" id="c-image" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <div class="file-upload-area__icon">
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <p class="file-upload-area__label"><strong>Clique</strong> ou arraste uma foto para o Aulão</p>
+            <p class="file-upload-area__hint">JPG, PNG, WEBP — recomendável foto dos professores ou tema da aula</p>
+          </div>
+          <div class="file-upload-preview" id="image-preview" style="display:none;">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01"/></svg>
+            <span id="image-filename">—</span>
+            <button type="button" id="clear-image" class="btn btn--ghost btn--sm" style="margin-left:auto;">✕</button>
+          </div>
+          <input type="hidden" id="c-image-url" />
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn btn--blue" id="modal-save">
+        <span id="modal-save-text">Salvar Campanha de Aulão</span>
+        <span class="spinner" id="modal-spinner" style="display:none;"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/admin-utils.js"></script>
+<script>
+(async function() {
+  const session = await requireAuth();
+  if (!session) return;
+
+  document.getElementById('sidebar-user-email').textContent = session.user.email;
+  document.getElementById('topbar-user-name').textContent   = session.user.email.split('@')[0];
+  document.getElementById('user-avatar').textContent = session.user.email[0]?.toUpperCase();
+  initSidebar();
+
+  const sb = getSB();
+  let campaigns = [];
+  let editingId = null;
+
+  // ---- Toggle active label ----
+  const activeToggle = document.getElementById('c-active');
+  const activeLabel  = document.getElementById('c-active-label');
+  activeToggle.addEventListener('change', () => {
+    activeLabel.textContent = activeToggle.checked ? 'Ativa (será exibida na página do Aulão)' : 'Inativa';
+  });
+
+  // ---- File upload helpers ----
+  function setupFileUpload(inputId, areaId, previewId, filenameId, clearId) {
+    const input   = document.getElementById(inputId);
+    const area    = document.getElementById(areaId);
+    const preview = document.getElementById(previewId);
+    const fname   = document.getElementById(filenameId);
+    const clear   = document.getElementById(clearId);
+
+    area.addEventListener('dragover', e => { e.preventDefault(); area.classList.add('drag-over'); });
+    area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+    area.addEventListener('drop', e => {
+      e.preventDefault(); area.classList.remove('drag-over');
+      if (e.dataTransfer.files[0]) { input.files = e.dataTransfer.files; updatePreview(); }
+    });
+    input.addEventListener('change', updatePreview);
+    clear.addEventListener('click', () => { input.value = ''; preview.style.display = 'none'; area.style.display = ''; });
+
+    function updatePreview() {
+      const f = input.files[0];
+      if (f) {
+        fname.textContent = f.name;
+        preview.style.display = '';
+        area.style.display = 'none';
+      }
+    }
+  }
+  setupFileUpload('c-image', 'image-upload-area', 'image-preview', 'image-filename', 'clear-image');
+
+  let leadCounts = {};
+
+  // ---- Load campaigns (only type = 'aulao') ----
+  async function loadCampaigns() {
+    const [{ data, error }, { data: leadsData }] = await Promise.all([
+      sb.from('campaigns').select('*').eq('type', 'aulao').order('created_at', { ascending: false }),
+      sb.from('leads').select('campaign_id').eq('origin', 'aulao'),
+    ]);
+    if (error) { toast('Erro ao carregar campanhas: ' + error.message, 'error'); return; }
+    campaigns = data || [];
+    leadCounts = {};
+    (leadsData || []).forEach(l => {
+      leadCounts[l.campaign_id] = (leadCounts[l.campaign_id] || 0) + 1;
+    });
+    renderCampaigns();
+
+    const active = campaigns.find(c => c.is_active);
+    const banner = document.getElementById('active-campaign-banner');
+    if (active) {
+      banner.style.display = '';
+      document.getElementById('active-campaign-name').textContent = active.name;
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function renderCampaigns() {
+    const grid = document.getElementById('campaigns-grid');
+    if (!campaigns.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+        <div class="empty-state__icon"><svg width="56" height="56" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg></div>
+        <h3 class="empty-state__title">Nenhuma campanha de Aulão criada</h3>
+        <p class="empty-state__desc">Clique em "Nova Campanha de Aulão" para criar o tema e hero do próximo aulão.</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = campaigns.map(c => {
+      const count = leadCounts[c.id] || 0;
+      const antiFloodOn = c.block_duplicates !== false;
+      return `
+      <div class="campaign-card">
+        <div class="campaign-card__status-bar campaign-card__status-bar--${c.is_active ? 'active' : 'inactive'}"></div>
+        <div class="campaign-card__body">
+          <div class="campaign-card__meta">
+            ${statusBadge(c.is_active ? 'active' : 'inactive')}
+            <span style="font-size:.75rem;color:var(--gray-text);">${fmtDateOnly(c.created_at)}</span>
+            <span style="margin-left:auto;font-size:.75rem;font-weight:700;color:var(--blue-deep);background:var(--gray-light);padding:.2em .6em;border-radius:999px;">${count} inscrito${count !== 1 ? 's' : ''}</span>
+          </div>
+          <h3 class="campaign-card__name">${c.name}</h3>
+          <p class="campaign-card__title">${c.title}</p>
+          <p style="font-size:.82rem;color:var(--gray-text);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${c.description || ''}</p>
+          <div style="margin-top:.75rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:.78rem;color:var(--success);display:inline-flex;align-items:center;gap:.25rem;">📱 WhatsApp direto</span>
+            <span style="font-size:.78rem;color:${antiFloodOn ? 'var(--blue)' : 'var(--gray-text)'};">${antiFloodOn ? '🛡️ Anti-flood ativo' : '🔓 Repetição liberada'}</span>
+          </div>
+        </div>
+        <div class="campaign-card__footer">
+          <a href="leads.html?origin=aulao&campaign=${c.id}" class="btn btn--sm btn--primary" style="margin-right:auto;">Ver Inscritos (${count})</a>
+          ${!c.is_active ? `<button class="btn btn--sm btn--outline" onclick="activateCampaign('${c.id}')">Ativar</button>` : `<button class="btn btn--sm btn--ghost" onclick="deactivateCampaign('${c.id}')">Desativar</button>`}
+          <button class="btn btn--sm btn--ghost" onclick="editCampaign('${c.id}')">Editar</button>
+          <button class="btn btn--sm btn--danger" onclick="deleteCampaign('${c.id}')" title="Excluir campanha">Excluir</button>
+        </div>
+      </div>
+    `}).join('');
+  }
+
+  // ---- Modal ----
+  const modal    = document.getElementById('campaign-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalAlert = document.getElementById('modal-alert');
+  const modalAlertMsg = document.getElementById('modal-alert-msg');
+
+  function openModal(title = 'Nova Campanha de Aulão') {
+    modalTitle.textContent = title;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    hideModalAlert();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('campaign-form').reset();
+    document.getElementById('campaign-id').value = '';
+    document.getElementById('c-image-url').value = '';
+    document.getElementById('image-preview').style.display = 'none';
+    document.getElementById('image-upload-area').style.display = '';
+    document.getElementById('c-block-duplicates').checked = true;
+    activeLabel.textContent = 'Inativa';
+    editingId = null;
+  }
+  function showModalAlert(msg) {
+    modalAlertMsg.textContent = msg;
+    modalAlert.style.display = '';
+  }
+  function hideModalAlert() { modalAlert.style.display = 'none'; }
+
+  document.getElementById('new-campaign-btn').addEventListener('click', () => { editingId = null; openModal('Nova Campanha de Aulão'); });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  // ---- Edit campaign ----
+  window.editCampaign = function(id) {
+    const c = campaigns.find(x => x.id === id);
+    if (!c) return;
+    editingId = id;
+    document.getElementById('campaign-id').value     = id;
+    document.getElementById('c-name').value          = c.name || '';
+    document.getElementById('c-title').value         = c.title || '';
+    document.getElementById('c-desc').value          = c.description || '';
+    document.getElementById('c-active').checked      = c.is_active;
+    document.getElementById('c-block-duplicates').checked = c.block_duplicates !== false;
+    document.getElementById('c-image-url').value     = c.image_url || '';
+    activeLabel.textContent = c.is_active ? 'Ativa (exibida na página do Aulão)' : 'Inativa';
+
+    if (c.image_url) {
+      document.getElementById('image-filename').textContent = c.image_url.split('/').pop();
+      document.getElementById('image-preview').style.display = '';
+      document.getElementById('image-upload-area').style.display = 'none';
+    }
+    openModal('Editar Campanha de Aulão');
+  };
+
+  // ---- Activate / Deactivate ----
+  window.activateCampaign = async function(id) {
+    // Deactivate all other aulão campaigns, then activate selected
+    const { error: e1 } = await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).eq('type', 'aulao').neq('id', id);
+    const { error: e2 } = await sb.from('campaigns').update({ is_active: true,  updated_at: new Date().toISOString() }).eq('id', id);
+    if (e1 || e2) { toast('Erro ao ativar campanha: ' + (e1?.message || e2?.message), 'error'); return; }
+    toast('Campanha de Aulão ativada com sucesso!', 'success');
+    await loadCampaigns();
+  };
+
+  window.deactivateCampaign = async function(id) {
+    const { error } = await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).eq('id', id);
+    if (error) { toast('Erro ao desativar campanha', 'error'); return; }
+    toast('Campanha desativada.', 'info');
+    await loadCampaigns();
+  };
+
+  // ---- Delete Campaign ----
+  window.deleteCampaign = async function(id) {
+    const c = campaigns.find(x => x.id === id);
+    if (!c) return;
+    const count = leadCounts[id] || 0;
+
+    const msg = count > 0
+      ? `A campanha "${c.name}" possui ${count} lead(s) cadastrado(s).\n\nRecomendamos apenas Desativar para manter o histórico.\n\nDeseja EXCLUIR permanentemente a campanha E todos os leads vinculados?`
+      : `Tem certeza que deseja excluir permanentemente a campanha "${c.name}"?`;
+
+    if (!confirm(msg)) return;
+
+    if (count > 0) {
+      const { error: leadErr } = await sb.from('leads').delete().eq('campaign_id', id);
+      if (leadErr) {
+        toast('Erro ao excluir leads da campanha: ' + leadErr.message, 'error');
+        return;
+      }
+    }
+
+    const { error } = await sb.from('campaigns').delete().eq('id', id);
+    if (error) {
+      toast('Erro ao excluir campanha: ' + error.message, 'error');
+      return;
+    }
+
+    try {
+      if (c.image_url?.includes('/campaign-images/')) {
+        const imgPath = c.image_url.split('/campaign-images/').pop();
+        if (imgPath) await sb.storage.from('campaign-images').remove([imgPath]);
+      }
+    } catch (_) {}
+
+    toast('Campanha excluída com sucesso.', 'success');
+    await loadCampaigns();
+  };
+
+  // ---- Automatic Image Compression (Canvas) ----
+  async function compressImageFile(file) {
+    if (!file || !file.type.startsWith('image/') || file.type === 'image/gif') return file;
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        const url = URL.createObjectURL(file);
+        el.onload = () => { URL.revokeObjectURL(url); resolve(el); };
+        el.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+        el.src = url;
+      });
+
+      const MAX_W = 1200;
+      const scale = img.width > MAX_W ? MAX_W / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/webp', 0.82));
+      if (blob && blob.size < file.size) {
+        const baseName = file.name.replace(/\.[^.]+$/, '');
+        return new File([blob], `${baseName}.webp`, { type: 'image/webp' });
+      }
+    } catch (e) {
+      console.warn('[OE] Image compression skipped:', e);
+    }
+    return file;
+  }
+
+  // ---- Upload file to Supabase Storage ----
+  async function uploadFile(file, bucket, path) {
+    const { data, error } = await sb.storage.from(bucket).upload(path, file, { upsert: true });
+    if (error) throw error;
+    const { data: { publicUrl } } = sb.storage.from(bucket).getPublicUrl(path);
+    return publicUrl;
+  }
+
+  // ---- Save campaign ----
+  document.getElementById('modal-save').addEventListener('click', async () => {
+    hideModalAlert();
+    const name         = document.getElementById('c-name').value.trim();
+    const title        = document.getElementById('c-title').value.trim();
+    const desc         = document.getElementById('c-desc').value.trim();
+    const isActive        = document.getElementById('c-active').checked;
+    const blockDuplicates = document.getElementById('c-block-duplicates').checked;
+    let imageUrl       = document.getElementById('c-image-url').value;
+
+    if (!name || !title || !desc) {
+      showModalAlert('Preencha todos os campos obrigatórios (Nome, Título e Descrição).'); return;
+    }
+
+    const saveBtn = document.getElementById('modal-save');
+    const saveTxt = document.getElementById('modal-save-text');
+    const saveSpinner = document.getElementById('modal-spinner');
+    saveBtn.disabled = true; saveTxt.textContent = 'Salvando…'; saveSpinner.style.display = '';
+
+    try {
+      let imgFile = document.getElementById('c-image').files[0];
+      if (imgFile) {
+        imgFile = await compressImageFile(imgFile);
+        const imgPath = `campaigns/${Date.now()}_${imgFile.name.replace(/[^a-zA-Z0-9._-]/g,'')}`;
+        imageUrl = await uploadFile(imgFile, 'campaign-images', imgPath);
+      }
+
+      const payload = {
+        name,
+        title,
+        description: desc,
+        type: 'aulao',
+        email_subject: null,
+        email_content: null,
+        material_url: null,
+        is_active: isActive,
+        block_duplicates: blockDuplicates,
+        image_url: imageUrl || null,
+        updated_at: new Date().toISOString(),
+      };
+
+      if (isActive) {
+        // Deactivate all other aulão campaigns first
+        await sb.from('campaigns').update({ is_active: false, updated_at: new Date().toISOString() }).eq('type', 'aulao').neq('id', editingId || '__none__');
+      }
+
+      let error;
+      if (editingId) {
+        ({ error } = await sb.from('campaigns').update(payload).eq('id', editingId));
+      } else {
+        payload.created_at = new Date().toISOString();
+        ({ error } = await sb.from('campaigns').insert(payload));
+      }
+
+      if (error) { showModalAlert('Erro ao salvar: ' + error.message); return; }
+
+      toast(editingId ? 'Campanha de Aulão atualizada!' : 'Campanha de Aulão criada!', 'success');
+      closeModal();
+      await loadCampaigns();
+    } catch (err) {
+      showModalAlert('Erro ao fazer upload: ' + err.message);
+    } finally {
+      saveBtn.disabled = false; saveTxt.textContent = 'Salvar Campanha de Aulão'; saveSpinner.style.display = 'none';
+    }
+  });
+
+  await loadCampaigns();
+})();
+</script>
+</body>
+</html>
