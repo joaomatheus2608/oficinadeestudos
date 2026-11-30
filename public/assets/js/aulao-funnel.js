@@ -87,22 +87,22 @@
   function renderScheduleOptions() {
     if (!scheduleGrid) return;
 
-    if (selectedSSA === 'ssa_2' && selectedSchedule === 'ter_qui_1845_2100') {
+    if (selectedSSA === 'ssa_2' && selectedSchedule === 'sabado_0830_1300') {
       selectedSchedule = '';
     }
 
     if (selectedSSA === 'ssa_2') {
       scheduleGrid.innerHTML = `
-        <button type="button" class="choice-card ${selectedSchedule === 'sabado_0830_1300' ? 'selected' : ''}" data-value="sabado_0830_1300">
+        <div class="choice-card disabled" style="cursor:not-allowed;" title="Turma do sábado lotada para SSA 2">
           <span class="choice-card__title">Sábado: 8h30 às 13h</span>
-          <span class="choice-card__sub">Aulão presencial intensivo no sábado</span>
+          <span class="choice-card__sub">Turma do sábado encerrada para SSA 2.</span>
+          <span class="choice-badge-lotado">🔴 Turma lotada para SSA 2</span>
+        </div>
+        <button type="button" class="choice-card ${selectedSchedule === 'ter_qui_1845_2100' ? 'selected' : ''}" data-value="ter_qui_1845_2100">
+          <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
+          <span class="choice-card__sub">Vagas disponíveis na turma noturna para SSA 2.</span>
           <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 2</span>
         </button>
-        <div class="choice-card disabled" style="cursor:not-allowed;" title="Vagas da semana exclusivas para SSA 1">
-          <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
-          <span class="choice-card__sub">Para quem for na semana, só terá vaga para o SSA 1.</span>
-          <span class="choice-badge-lotado">🔴 Indisponível (Semana apenas SSA 1)</span>
-        </div>
       `;
     } else {
       // SSA 1: Both Saturday and Weekday are available
