@@ -259,7 +259,41 @@
     if (alertError) alertError.classList.remove('visible');
   }
 
+  async function loadClassSchedules() {
+    try {
+      const sb = getSupabaseClient();
+      const { data, error } = await sb
+        .from('class_schedules')
+        .select('stage, schedule_key, title, subtitle, badge_text, is_full, sort_order')
+        .eq('funnel_type', 'whatsapp')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true });
+
+      if (error) throw error;
+      if (data && data.length) {
+        const grouped = { ssa_1: [], ssa_2: [] };
+        data.forEach((row) => {
+          if (grouped[row.stage]) {
+            grouped[row.stage].push({
+              value: row.schedule_key,
+              label: row.title,
+              sub: row.subtitle || '',
+              badge: row.is_full ? (row.badge_text || 'TURMA LOTADA') : '',
+              disabled: !!row.is_full,
+            });
+            SCHEDULE_LABELS[row.schedule_key] = row.title;
+          }
+        });
+        if (grouped.ssa_1.length) SCHEDULE_OPTIONS.ssa_1 = grouped.ssa_1;
+        if (grouped.ssa_2.length) SCHEDULE_OPTIONS.ssa_2 = grouped.ssa_2;
+      }
+    } catch (err) {
+      console.warn('[OE] Could not fetch class_schedules for whatsapp, using defaults:', err);
+    }
+  }
+
   function init() {
+    loadClassSchedules();
     if (fPhone) {
       fPhone.addEventListener('input', () => {
         fPhone.value = formatPhoneBR(fPhone.value);

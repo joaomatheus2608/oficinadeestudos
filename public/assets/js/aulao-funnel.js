@@ -14,6 +14,7 @@
   'use strict';
 
   let activeCampaign = null;
+  let dynamicSchedules = null;
   let isSubmitting = false;
 
   let selectedSSA = '';
@@ -87,37 +88,69 @@
   function renderScheduleOptions() {
     if (!scheduleGrid) return;
 
-    if (selectedSSA === 'ssa_2' && selectedSchedule === 'sabado_0830_1300') {
-      selectedSchedule = '';
-    }
+    const dbList = dynamicSchedules && selectedSSA && Array.isArray(dynamicSchedules[selectedSSA]) && dynamicSchedules[selectedSSA].length
+      ? dynamicSchedules[selectedSSA]
+      : null;
 
-    if (selectedSSA === 'ssa_2') {
-      scheduleGrid.innerHTML = `
-        <div class="choice-card disabled" style="cursor:not-allowed;" title="Turma do sábado lotada para SSA 2">
-          <span class="choice-card__title">Sábado: 8h30 às 13h</span>
-          <span class="choice-card__sub">Turma do sábado encerrada para SSA 2.</span>
-          <span class="choice-badge-lotado">🔴 Turma lotada para SSA 2</span>
-        </div>
-        <button type="button" class="choice-card ${selectedSchedule === 'ter_qui_1845_2100' ? 'selected' : ''}" data-value="ter_qui_1845_2100">
-          <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
-          <span class="choice-card__sub">Vagas disponíveis na turma noturna para SSA 2.</span>
-          <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 2</span>
-        </button>
-      `;
+    if (dbList) {
+      const currentItem = dbList.find((item) => item.schedule_key === selectedSchedule);
+      if (currentItem && currentItem.is_full) {
+        selectedSchedule = '';
+      }
+
+      scheduleGrid.innerHTML = dbList.map((item) => {
+        if (item.is_full) {
+          const badgeHtml = item.badge_text ? `<span class="choice-badge-lotado">🔴 ${item.badge_text}</span>` : '';
+          return `
+            <div class="choice-card disabled" style="cursor:not-allowed;" title="Turma lotada">
+              <span class="choice-card__title">${item.title}</span>
+              <span class="choice-card__sub">${item.subtitle || ''}</span>
+              ${badgeHtml}
+            </div>
+          `;
+        }
+        const badgeHtml = item.badge_text ? `<span class="choice-badge-aberto">🟢 ${item.badge_text}</span>` : '';
+        return `
+          <button type="button" class="choice-card ${selectedSchedule === item.schedule_key ? 'selected' : ''}" data-value="${item.schedule_key}">
+            <span class="choice-card__title">${item.title}</span>
+            <span class="choice-card__sub">${item.subtitle || ''}</span>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join('');
     } else {
-      // SSA 1: Both Saturday and Weekday are available
-      scheduleGrid.innerHTML = `
-        <button type="button" class="choice-card ${selectedSchedule === 'sabado_0830_1300' ? 'selected' : ''}" data-value="sabado_0830_1300">
-          <span class="choice-card__title">Sábado: 8h30 às 13h</span>
-          <span class="choice-card__sub">Aulão presencial intensivo no sábado</span>
-          <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 1</span>
-        </button>
-        <button type="button" class="choice-card ${selectedSchedule === 'ter_qui_1845_2100' ? 'selected' : ''}" data-value="ter_qui_1845_2100">
-          <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
-          <span class="choice-card__sub">Aulão no período da noite durante a semana</span>
-          <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 1</span>
-        </button>
-      `;
+      if (selectedSSA === 'ssa_2' && selectedSchedule === 'sabado_0830_1300') {
+        selectedSchedule = '';
+      }
+
+      if (selectedSSA === 'ssa_2') {
+        scheduleGrid.innerHTML = `
+          <div class="choice-card disabled" style="cursor:not-allowed;" title="Turma do sábado lotada para SSA 2">
+            <span class="choice-card__title">Sábado: 8h30 às 13h</span>
+            <span class="choice-card__sub">Turma do sábado encerrada para SSA 2.</span>
+            <span class="choice-badge-lotado">🔴 Turma lotada para SSA 2</span>
+          </div>
+          <button type="button" class="choice-card ${selectedSchedule === 'ter_qui_1845_2100' ? 'selected' : ''}" data-value="ter_qui_1845_2100">
+            <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
+            <span class="choice-card__sub">Vagas disponíveis na turma noturna para SSA 2.</span>
+            <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 2</span>
+          </button>
+        `;
+      } else {
+        // SSA 1: Both Saturday and Weekday are available
+        scheduleGrid.innerHTML = `
+          <button type="button" class="choice-card ${selectedSchedule === 'sabado_0830_1300' ? 'selected' : ''}" data-value="sabado_0830_1300">
+            <span class="choice-card__title">Sábado: 8h30 às 13h</span>
+            <span class="choice-card__sub">Aulão presencial intensivo no sábado</span>
+            <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 1</span>
+          </button>
+          <button type="button" class="choice-card ${selectedSchedule === 'ter_qui_1845_2100' ? 'selected' : ''}" data-value="ter_qui_1845_2100">
+            <span class="choice-card__title">Terça e quinta: 18h45 às 21h</span>
+            <span class="choice-card__sub">Aulão no período da noite durante a semana</span>
+            <span class="choice-badge-aberto">🟢 Vagas abertas para SSA 1</span>
+          </button>
+        `;
+      }
     }
 
     scheduleGrid.querySelectorAll('.choice-card:not(.disabled)').forEach((btn) => {
@@ -128,6 +161,30 @@
         if (errSchedule) errSchedule.classList.remove('visible');
       });
     });
+  }
+
+  async function loadClassSchedules() {
+    try {
+      const sb = getSupabaseClient();
+      const { data, error } = await sb
+        .from('class_schedules')
+        .select('stage, schedule_key, title, subtitle, badge_text, is_full, sort_order')
+        .eq('funnel_type', 'aulao')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true });
+
+      if (error) throw error;
+      if (data && data.length) {
+        dynamicSchedules = { ssa_1: [], ssa_2: [] };
+        data.forEach((row) => {
+          if (dynamicSchedules[row.stage]) {
+            dynamicSchedules[row.stage].push(row);
+          }
+        });
+      }
+    } catch (err) {
+      console.warn('[OE] Could not fetch class_schedules for aulao, using defaults:', err);
+    }
   }
 
   async function loadActiveCampaign() {
@@ -163,9 +220,11 @@
     const dest = String(APP_CONFIG.whatsappDestinationNumber || '5581983059925').replace(/\D/g, '');
     const campName = activeCampaign?.name || activeCampaign?.title || 'Aulão Especial';
     const ssaText = payload.school_year_2027 === 'ssa_2' ? 'SSA 2' : 'SSA 1';
-    const scheduleText = payload.class_schedule === 'ter_qui_1845_2100'
-      ? 'Terça e quinta (18h45 às 21h)'
-      : 'Sábado (8h30 às 13h)';
+    const matchedDb = dynamicSchedules?.[payload.school_year_2027]?.find((item) => item.schedule_key === payload.class_schedule);
+    const scheduleText = matchedDb?.title
+      || (payload.class_schedule === 'ter_qui_1845_2100'
+        ? 'Terça e quinta (18h45 às 21h)'
+        : 'Sábado (8h30 às 13h)');
 
     const msg = [
       `Olá! Meu nome é ${payload.name}.`,
@@ -336,7 +395,7 @@
   }
 
   async function init() {
-    await loadActiveCampaign();
+    await Promise.all([loadActiveCampaign(), loadClassSchedules()]);
     setupForm();
   }
 

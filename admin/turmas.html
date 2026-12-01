@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turmas e Horários — Painel Oficina de Estudos</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../public/assets/images/logo-blue.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>window.__ENV = { SUPABASE_URL: 'https://qliosdkejhnxybrluriw.supabase.co', SUPABASE_ANON_KEY: 'sb_publishable__JOFD8fFD995D2517MRJAQ_WTJlFi30' };</script>
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu administrativo">
+    <div class="sidebar__logo" style="justify-content:center;">
+      <img src="../public/assets/images/logo-white.png" alt="Oficina de Estudos" style="height:68px;width:auto;object-fit:contain;" />
+    </div>
+
+    <nav class="sidebar__nav">
+      <span class="nav-section-label">Funis de Captação</span>
+      <button class="nav-link" onclick="location.href='whatsapp.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Funil WhatsApp
+      </button>
+      <button class="nav-link" onclick="location.href='aulao.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+        Funil Aulão
+      </button>
+      <button class="nav-link" onclick="location.href='email.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        Funil E-mail
+      </button>
+
+      <span class="nav-section-label" style="margin-top:.5rem;">Gestão Geral</span>
+      <button class="nav-link" onclick="location.href='index.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link active" onclick="location.href='turmas.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Turmas
+      </button>
+      <button class="nav-link" onclick="location.href='leads.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Todos os Leads
+      </button>
+      <button class="nav-link" onclick="location.href='sends.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Histórico de Envios
+      </button>
+      <span class="nav-section-label">Sistema</span>
+      <button class="nav-link" onclick="location.href='settings.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Configurações
+      </button>
+      <button class="nav-link" id="signout-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sair
+      </button>
+    </nav>
+    <div class="sidebar__footer"><strong id="sidebar-user-email">—</strong>Painel Administrativo</div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar__left">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div>
+          <div class="admin-topbar__title">Turmas e Horários</div>
+          <div class="admin-topbar__subtitle">Controle de vagas disponíveis e turmas lotadas nos formulários</div>
+        </div>
+      </div>
+      <div class="admin-topbar__right">
+        <div class="topbar-user">
+          <div class="topbar-user__avatar" id="user-avatar">?</div>
+          <span id="topbar-user-name">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header__title">Gestão de Turmas</h1>
+          <p class="page-header__desc">Defina quais turmas estão disponíveis ou lotadas, edite horários, textos e selos exibidos nos funis do Aulão e WhatsApp.</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--blue" id="new-turma-btn">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Nova Turma
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;" id="funnel-tabs">
+        <button class="btn btn--sm btn--blue" data-filter="all">Todas as Turmas</button>
+        <button class="btn btn--sm btn--ghost" data-filter="aulao">Funil Aulão</button>
+        <button class="btn btn--sm btn--ghost" data-filter="whatsapp">Funil WhatsApp</button>
+      </div>
+
+      <!-- Setup notice (shown if table doesn't exist yet) -->
+      <div id="setup-warning" class="alert alert--warning" style="display:none;margin-bottom:1.5rem;">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div>
+          <strong>Tabela de turmas ainda não encontrada no banco.</strong> Execute o script da Migration 007 no SQL Editor do Supabase para habilitar a edição dinâmica.
+        </div>
+      </div>
+
+      <!-- Turmas grid -->
+      <div id="turmas-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 320px),1fr));gap:1.25rem;">
+        <div style="text-align:center;padding:3rem;color:var(--gray-text);grid-column:1/-1;">Carregando turmas…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TURMA MODAL ===== -->
+<div class="modal-overlay" id="turma-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal modal--lg">
+    <div class="modal__header">
+      <h2 class="modal__title" id="modal-title">Editar Turma</h2>
+      <button class="modal__close" id="modal-close" aria-label="Fechar">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div id="modal-alert" class="alert alert--error" style="display:none;margin-bottom:1rem;" role="alert">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="modal-alert-msg"></span>
+      </div>
+
+      <form id="turma-form" class="admin-form" novalidate>
+        <input type="hidden" id="t-id" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-funnel">Funil *</label>
+            <select id="t-funnel" class="form-control" required>
+              <option value="aulao">Funil Aulão (aulao.oficinadeestudos.com)</option>
+              <option value="whatsapp">Funil WhatsApp (oficinadeestudos.com)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="t-stage">Etapa / Série *</label>
+            <select id="t-stage" class="form-control" required>
+              <option value="ssa_1">SSA 1</option>
+              <option value="ssa_2">SSA 2</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-title">Título / Horário exibido *</label>
+            <input type="text" id="t-title" class="form-control" placeholder="Ex: Sábado: 8h30 às 13h" required />
+          </div>
+          <div class="form-group">
+            <label for="t-key">Código interno (sem espaços) *</label>
+            <input type="text" id="t-key" class="form-control" placeholder="Ex: sabado_0830_1300" required />
+            <span class="form-hint">Identificador salvo no banco de leads (ex: sabado_0830_1300, ter_qui_1845_2100).</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="t-subtitle">Descrição / Subtítulo</label>
+          <input type="text" id="t-subtitle" class="form-control" placeholder="Ex: Aulão presencial intensivo no sábado" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-badge">Texto do Selo (Badge)</label>
+            <input type="text" id="t-badge" class="form-control" placeholder="Ex: Vagas abertas para SSA 2 ou Turma lotada para SSA 2" />
+            <span class="form-hint">Se deixar em branco, não exibe selo colorido.</span>
+          </div>
+          <div class="form-group">
+            <label for="t-order">Ordem de exibição</label>
+            <input type="number" id="t-order" class="form-control" value="1" min="0" />
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:.5rem;">
+          <div class="form-group">
+            <label>Status das vagas</label>
+            <label class="toggle-wrap">
+              <div class="toggle"><input type="checkbox" id="t-full" /><span class="toggle__slider"></span></div>
+              <span class="toggle__label" id="t-full-label" style="font-weight:600;color:#166534;">🟢 Disponível (vagas abertas)</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label>Visibilidade no formulário</label>
+            <label class="toggle-wrap">
+              <div class="toggle"><input type="checkbox" id="t-active" checked /><span class="toggle__slider"></span></div>
+              <span class="toggle__label" id="t-active-label">Visível para os alunos</span>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn btn--primary" id="save-turma-btn">
+        <span id="save-spinner" class="spinner" style="display:none;width:16px;height:16px;border-width:2px;"></span>
+        Salvar Alterações
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/admin-utils.js"></script>
+<script>
+(async function() {
+  const session = await requireAuth();
+  if (!session) return;
+  initSidebarUser(session);
+
+  const sb = getSB();
+  let turmas = [];
+  let currentFilter = 'all';
+  let editingId = null;
+
+  const fullToggle   = document.getElementById('t-full');
+  const fullLabel    = document.getElementById('t-full-label');
+  const activeToggle = document.getElementById('t-active');
+  const activeLabel  = document.getElementById('t-active-label');
+
+  function updateFullLabel() {
+    if (fullToggle.checked) {
+      fullLabel.textContent = '🔴 Turma Lotada / Cheia (bloqueada para seleção)';
+      fullLabel.style.color = '#991b1b';
+    } else {
+      fullLabel.textContent = '🟢 Disponível (vagas abertas)';
+      fullLabel.style.color = '#166534';
+    }
+  }
+  fullToggle.addEventListener('change', updateFullLabel);
+  activeToggle.addEventListener('change', () => {
+    activeLabel.textContent = activeToggle.checked ? 'Visível para os alunos' : 'Oculta do formulário';
+  });
+
+  // Filter tabs
+  document.querySelectorAll('#funnel-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('#funnel-tabs button').forEach(b => {
+        b.className = b === btn ? 'btn btn--sm btn--blue' : 'btn btn--sm btn--ghost';
+      });
+      renderTurmas();
+    });
+  });
+
+  async function loadTurmas() {
+    const { data, error } = await sb
+      .from('class_schedules')
+      .select('*')
+      .order('funnel_type', { ascending: true })
+      .order('stage', { ascending: true })
+      .order('sort_order', { ascending: true });
+
+    if (error) {
+      console.error('Erro ao carregar turmas:', error);
+      document.getElementById('setup-warning').style.display = '';
+      document.getElementById('turmas-grid').innerHTML = '';
+      return;
+    }
+
+    document.getElementById('setup-warning').style.display = 'none';
+    turmas = data || [];
+    renderTurmas();
+  }
+
+  function renderTurmas() {
+    const grid = document.getElementById('turmas-grid');
+    const filtered = currentFilter === 'all'
+      ? turmas
+      : turmas.filter(t => t.funnel_type === currentFilter);
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+        <h3 class="empty-state__title">Nenhuma turma cadastrada</h3>
+        <p class="empty-state__desc">Clique em "Nova Turma" para adicionar horários e controlar vagas.</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(t => {
+      const funnelLabel = t.funnel_type === 'aulao' ? 'Funil Aulão' : 'Funil WhatsApp';
+      const funnelColor = t.funnel_type === 'aulao' ? '#ea580c' : '#16a34a';
+      const funnelBg    = t.funnel_type === 'aulao' ? '#fff7ed' : '#f0fdf4';
+      const stageLabel  = t.stage === 'ssa_1' ? 'SSA 1' : 'SSA 2';
+      const statusHtml  = t.is_full
+        ? `<span style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;padding:.25rem .65rem;border-radius:999px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;">🔴 Turma Lotada</span>`
+        : `<span style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;padding:.25rem .65rem;border-radius:999px;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">🟢 Vagas Abertas</span>`;
+
+      const hiddenTag = !t.is_active
+        ? `<span style="font-size:.72rem;font-weight:600;color:#64748b;background:#f1f5f9;padding:.2rem .55rem;border-radius:999px;">Oculta</span>`
+        : '';
+
+      return `
+      <div class="campaign-card" style="${!t.is_active ? 'opacity:.68;' : ''}">
+        <div class="campaign-card__status-bar" style="background:${t.is_full ? '#dc2626' : '#16a34a'};"></div>
+        <div class="campaign-card__body">
+          <div class="campaign-card__meta" style="gap:.4rem;flex-wrap:wrap;">
+            <span style="font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;background:${funnelBg};color:${funnelColor};">${funnelLabel}</span>
+            <span style="font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;background:var(--gray-light);color:var(--blue-deep);">${stageLabel}</span>
+            ${hiddenTag}
+            <div style="margin-left:auto;">${statusHtml}</div>
+          </div>
+
+          <h3 class="campaign-card__name" style="margin-top:.75rem;">${t.title}</h3>
+          <p style="font-size:.85rem;color:var(--gray-text);margin:.35rem 0 .75rem;line-height:1.45;">${t.subtitle || 'Sem descrição'}</p>
+
+          ${t.badge_text ? `
+          <div style="font-size:.78rem;color:var(--blue-deep);background:var(--gray-light);padding:.4rem .65rem;border-radius:8px;margin-bottom:.5rem;">
+            <strong>Selo:</strong> ${t.badge_text}
+          </div>` : ''}
+
+          <div style="font-size:.72rem;color:#94a3b8;">Código: <code>${t.schedule_key}</code> · Ordem: ${t.sort_order}</div>
+        </div>
+        <div class="campaign-card__footer">
+          <button class="btn btn--sm ${t.is_full ? 'btn--primary' : 'btn--outline'}" style="margin-right:auto;${!t.is_full ? 'border-color:#dc2626;color:#dc2626;' : ''}" onclick="toggleFull('${t.id}')">
+            ${t.is_full ? '🟢 Liberar Vagas' : '🔴 Marcar Lotada'}
+          </button>
+          <button class="btn btn--sm btn--ghost" onclick="editTurma('${t.id}')">Editar</button>
+          <button class="btn btn--sm btn--danger" onclick="deleteTurma('${t.id}')">Excluir</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Quick toggle Full / Available
+  window.toggleFull = async function(id) {
+    const t = turmas.find(x => x.id === id);
+    if (!t) return;
+    const nextFull = !t.is_full;
+    const stageTxt = t.stage === 'ssa_1' ? 'SSA 1' : 'SSA 2';
+
+    // Atualiza automaticamente o texto do selo se for um dos padrões
+    let nextBadge = t.badge_text || '';
+    if (nextFull) {
+      if (!nextBadge || /vagas abertas/i.test(nextBadge)) {
+        nextBadge = t.funnel_type === 'whatsapp' ? 'TURMA LOTADA' : `Turma lotada para ${stageTxt}`;
+      }
+    } else {
+      if (!nextBadge || /lotada|indispon/i.test(nextBadge)) {
+        nextBadge = `Vagas abertas para ${stageTxt}`;
+      }
+    }
+
+    const { error } = await sb
+      .from('class_schedules')
+      .update({
+        is_full: nextFull,
+        badge_text: nextBadge,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', id);
+
+    if (error) {
+      toast('Erro ao atualizar turma: ' + error.message, 'error');
+      return;
+    }
+    toast(nextFull ? 'Turma marcada como LOTADA!' : 'Vagas liberadas com sucesso!', 'success');
+    await loadTurmas();
+  };
+
+  // Modal helpers
+  const modal = document.getElementById('turma-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalAlert = document.getElementById('modal-alert');
+  const modalAlertMsg = document.getElementById('modal-alert-msg');
+
+  function openModal(title) {
+    modalTitle.textContent = title;
+    modalAlert.style.display = 'none';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  document.getElementById('new-turma-btn').addEventListener('click', () => {
+    editingId = null;
+    document.getElementById('turma-form').reset();
+    document.getElementById('t-id').value = '';
+    document.getElementById('t-funnel').value = currentFilter === 'whatsapp' ? 'whatsapp' : 'aulao';
+    document.getElementById('t-stage').value = 'ssa_1';
+    document.getElementById('t-order').value = '1';
+    document.getElementById('t-full').checked = false;
+    document.getElementById('t-active').checked = true;
+    updateFullLabel();
+    activeLabel.textContent = 'Visível para os alunos';
+    openModal('Nova Turma');
+  });
+
+  window.editTurma = function(id) {
+    const t = turmas.find(x => x.id === id);
+    if (!t) return;
+    editingId = id;
+    document.getElementById('t-id').value = t.id;
+    document.getElementById('t-funnel').value = t.funnel_type;
+    document.getElementById('t-stage').value = t.stage;
+    document.getElementById('t-title').value = t.title;
+    document.getElementById('t-key').value = t.schedule_key;
+    document.getElementById('t-subtitle').value = t.subtitle || '';
+    document.getElementById('t-badge').value = t.badge_text || '';
+    document.getElementById('t-order').value = t.sort_order ?? 1;
+    document.getElementById('t-full').checked = !!t.is_full;
+    document.getElementById('t-active').checked = t.is_active !== false;
+    updateFullLabel();
+    activeLabel.textContent = activeToggle.checked ? 'Visível para os alunos' : 'Oculta do formulário';
+    openModal('Editar Turma');
+  };
+
+  window.deleteTurma = async function(id) {
+    const t = turmas.find(x => x.id === id);
+    if (!t) return;
+    if (!confirm(`Excluir a turma "${t.title}" (${t.stage.toUpperCase()})?`)) return;
+    const { error } = await sb.from('class_schedules').delete().eq('id', id);
+    if (error) { toast('Erro ao excluir: ' + error.message, 'error'); return; }
+    toast('Turma excluída.', 'info');
+    await loadTurmas();
+  };
+
+  document.getElementById('save-turma-btn').addEventListener('click', async () => {
+    const funnel_type  = document.getElementById('t-funnel').value;
+    const stage        = document.getElementById('t-stage').value;
+    const title        = document.getElementById('t-title').value.trim();
+    const schedule_key = document.getElementById('t-key').value.trim().toLowerCase().replace(/\s+/g, '_');
+    const subtitle     = document.getElementById('t-subtitle').value.trim();
+    const badge_text   = document.getElementById('t-badge').value.trim();
+    const sort_order   = parseInt(document.getElementById('t-order').value, 10) || 0;
+    const is_full      = document.getElementById('t-full').checked;
+    const is_active    = document.getElementById('t-active').checked;
+
+    if (!title || !schedule_key) {
+      modalAlertMsg.textContent = 'Preencha o título e o código interno da turma.';
+      modalAlert.style.display = '';
+      return;
+    }
+
+    const btn = document.getElementById('save-turma-btn');
+    const spinner = document.getElementById('save-spinner');
+    btn.disabled = true;
+    spinner.style.display = '';
+    modalAlert.style.display = 'none';
+
+    const payload = {
+      funnel_type,
+      stage,
+      title,
+      schedule_key,
+      subtitle,
+      badge_text,
+      sort_order,
+      is_full,
+      is_active,
+      updated_at: new Date().toISOString(),
+    };
+
+    try {
+      let res;
+      if (editingId) {
+        res = await sb.from('class_schedules').update(payload).eq('id', editingId);
+      } else {
+        res = await sb.from('class_schedules').insert(payload);
+      }
+      if (res.error) throw res.error;
+      toast(editingId ? 'Turma atualizada!' : 'Turma criada com sucesso!', 'success');
+      closeModal();
+      await loadTurmas();
+    } catch (err) {
+      modalAlertMsg.textContent = 'Erro ao salvar: ' + (err.message || 'verifique os campos.');
+      modalAlert.style.display = '';
+    } finally {
+      btn.disabled = false;
+      spinner.style.display = 'none';
+    }
+  });
+
+  await loadTurmas();
+})();
+</script>
+</body>
+</html>
