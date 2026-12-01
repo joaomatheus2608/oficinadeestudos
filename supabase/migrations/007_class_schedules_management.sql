@@ -27,6 +27,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_class_schedules_unique_key
 
 ALTER TABLE public.class_schedules ENABLE ROW LEVEL SECURITY;
 
+GRANT SELECT ON public.class_schedules TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.class_schedules TO authenticated;
+
 -- Leitura pública para os formulários dos funis
 DROP POLICY IF EXISTS "Public can view active class schedules" ON public.class_schedules;
 CREATE POLICY "Public can view active class schedules"

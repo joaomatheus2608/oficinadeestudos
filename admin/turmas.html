@@ -266,7 +266,9 @@
 
     if (error) {
       console.error('Erro ao carregar turmas:', error);
-      document.getElementById('setup-warning').style.display = '';
+      const warn = document.getElementById('setup-warning');
+      warn.style.display = '';
+      warn.querySelector('div').innerHTML = `<strong>Erro ao acessar turmas (${error.code || 'DB'}):</strong> ${error.message}`;
       document.getElementById('turmas-grid').innerHTML = '';
       return;
     }
