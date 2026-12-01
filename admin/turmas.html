@@ -216,7 +216,10 @@
 (async function() {
   const session = await requireAuth();
   if (!session) return;
-  initSidebarUser(session);
+  document.getElementById('sidebar-user-email').textContent = session.user.email;
+  document.getElementById('topbar-user-name').textContent   = session.user.email.split('@')[0];
+  document.getElementById('user-avatar').textContent        = session.user.email[0]?.toUpperCase();
+  initSidebar();
 
   const sb = getSB();
   let turmas = [];
