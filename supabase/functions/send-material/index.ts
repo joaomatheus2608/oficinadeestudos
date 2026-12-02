@@ -3,6 +3,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://oficinadeestudosrec.vercel.app",
+  "https://ebook.oficinadeestudos.com",
+  "https://oficinadeestudos.com",
+  "https://form.oficinadeestudos.com",
+  "https://aulao.oficinadeestudos.com",
   "http://localhost:3000",
   "http://localhost:5500",
   "http://127.0.0.1:5500",

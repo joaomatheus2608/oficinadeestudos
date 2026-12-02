@@ -17,6 +17,16 @@
       ],
       "destination": "/public/funil-aulao.html"
     },
+    {
+      "source": "/((?!assets/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ebook.oficinadeestudos.com"
+        }
+      ],
+      "destination": "/public/index.html"
+    },
     { "source": "/", "destination": "/public/funil-captacao-whatsapp.html" },
     { "source": "/funil-captacao-whatsapp", "destination": "/public/funil-captacao-whatsapp.html" },
     { "source": "/funil-captacao-whatsapp.html", "destination": "/public/funil-captacao-whatsapp.html" },
