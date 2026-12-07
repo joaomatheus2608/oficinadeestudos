@@ -5,6 +5,8 @@ const DEFAULT_ALLOWED_ORIGINS = [
   "https://oficinadeestudosrec.vercel.app",
   "https://form.oficinadeestudos.com",
   "https://aulao.oficinadeestudos.com",
+  "https://formu.oficinadeestudos.com",
+  "https://ebook.oficinadeestudos.com",
   "https://oficinadeestudos.com",
   "http://localhost:3000",
   "http://localhost:5500",
@@ -49,7 +51,7 @@ function isValidPhoneBR(phone: string): boolean {
 }
 
 const VALID_INTERESTS = new Set(["enem", "ssa"]);
-const VALID_ORIGINS = new Set(["whatsapp", "email", "aulao"]);
+const VALID_ORIGINS = new Set(["whatsapp", "email", "aulao", "formu"]);
 
 serve(async (req: Request) => {
   const cors = getCorsHeaders(req);
@@ -79,11 +81,14 @@ serve(async (req: Request) => {
     const email = String(body.email ?? "").trim().toLowerCase();
     const phone = String(body.phone ?? "").trim();
     const origin = String(body.origin ?? "whatsapp").trim().toLowerCase();
-    const funnelId = String(body.funnel_id ?? (origin === "aulao" ? "funil-aulao" : "funil-whatsapp")).trim();
-    const entryPage = String(body.entry_page ?? (origin === "aulao" ? "/funil-aulao" : "/funil-captacao-whatsapp")).trim();
+    const funnelId = String(body.funnel_id ?? (origin === "aulao" ? "funil-aulao" : origin === "formu" ? "funil-formu" : "funil-whatsapp")).trim();
+    const entryPage = String(body.entry_page ?? (origin === "aulao" ? "/funil-aulao" : origin === "formu" ? "/funil-formu" : "/funil-captacao-whatsapp")).trim();
     const rawCampaignId = body.campaign_id ? String(body.campaign_id).trim() : null;
     const campaignId = (rawCampaignId && rawCampaignId !== "null" && rawCampaignId !== "undefined" && rawCampaignId !== "") ? rawCampaignId : null;
     const privacyConsent = Boolean(body.privacy_consent);
+    const customAnswers = (body.custom_answers && typeof body.custom_answers === "object" && !Array.isArray(body.custom_answers))
+      ? body.custom_answers
+      : {};
 
     // Segmentation fields
     const interest = body.interest ? String(body.interest).trim().toLowerCase() : null;
@@ -92,22 +97,31 @@ serve(async (req: Request) => {
     const modality = body.modality ? String(body.modality).trim().toLowerCase() : null;
     const schoolNetwork = body.school_network ? String(body.school_network).trim().toLowerCase() : null;
 
+    // Origin validation
+    const safeOrigin = VALID_ORIGINS.has(origin) ? origin : "whatsapp";
+
     // Common validations
-    if (name.length < 3 || name.length > 120) {
-      return reply({ error: "Informe um nome válido (mínimo 3 caracteres)." }, 400);
-    }
-    if (!isValidEmail(email) || email.length > 200) {
-      return reply({ error: "Informe um e-mail válido." }, 400);
-    }
-    if (!isValidPhoneBR(phone)) {
-      return reply({ error: "Informe um WhatsApp válido com DDD." }, 400);
+    if (safeOrigin !== "formu") {
+      if (name.length < 3 || name.length > 120) {
+        return reply({ error: "Informe um nome válido (mínimo 3 caracteres)." }, 400);
+      }
+      if (!isValidEmail(email) || email.length > 200) {
+        return reply({ error: "Informe um e-mail válido." }, 400);
+      }
+      if (!isValidPhoneBR(phone)) {
+        return reply({ error: "Informe um WhatsApp válido com DDD." }, 400);
+      }
+    } else {
+      if (email && !isValidEmail(email)) {
+        return reply({ error: "Informe um e-mail válido." }, 400);
+      }
+      if (phone && !isValidPhoneBR(phone)) {
+        return reply({ error: "Informe um WhatsApp válido com DDD." }, 400);
+      }
     }
     if (!privacyConsent) {
       return reply({ error: "É obrigatório aceitar a política de privacidade." }, 400);
     }
-
-    // Origin validation
-    const safeOrigin = VALID_ORIGINS.has(origin) ? origin : "whatsapp";
 
     // Strict validation only if origin is whatsapp
     if (safeOrigin === "whatsapp") {
@@ -129,27 +143,30 @@ serve(async (req: Request) => {
     const nowIso = new Date().toISOString();
 
     // Check existing lead
-    let queryEmail = supabase
-      .from("leads")
-      .select("id")
-      .eq("origin", safeOrigin);
+    let existingLead: { id: string } | null = null;
+    if (email) {
+      let queryEmail = supabase
+        .from("leads")
+        .select("id")
+        .eq("origin", safeOrigin);
 
-    if (safeOrigin === "aulao" && campaignId) {
-      queryEmail = queryEmail.eq("campaign_id", campaignId);
+      if ((safeOrigin === "aulao" || safeOrigin === "formu") && campaignId) {
+        queryEmail = queryEmail.eq("campaign_id", campaignId);
+      }
+
+      const { data: existingByEmail } = await queryEmail
+        .ilike("email", email)
+        .maybeSingle();
+      existingLead = existingByEmail;
     }
 
-    const { data: existingByEmail } = await queryEmail
-      .ilike("email", email)
-      .maybeSingle();
-
-    let existingLead = existingByEmail;
-    if (!existingLead) {
+    if (!existingLead && phoneDigits) {
       let queryPhone = supabase
         .from("leads")
         .select("id")
         .eq("origin", safeOrigin);
 
-      if (safeOrigin === "aulao" && campaignId) {
+      if ((safeOrigin === "aulao" || safeOrigin === "formu") && campaignId) {
         queryPhone = queryPhone.eq("campaign_id", campaignId);
       }
 
@@ -162,9 +179,9 @@ serve(async (req: Request) => {
 
     if (existingLead) {
       const updateData: Record<string, unknown> = {
-        name,
-        email,
-        phone,
+        name: name || "Visitante",
+        email: email || "",
+        phone: phone || "",
         entry_page: entryPage,
         funnel_id: funnelId,
         updated_at: nowIso,
@@ -176,6 +193,7 @@ serve(async (req: Request) => {
       if (modality) updateData.modality = modality;
       if (schoolNetwork) updateData.school_network = schoolNetwork;
       if (campaignId) updateData.campaign_id = campaignId;
+      if (Object.keys(customAnswers).length > 0) updateData.custom_answers = customAnswers;
 
       const { error: updateErr } = await supabase
         .from("leads")
@@ -191,9 +209,9 @@ serve(async (req: Request) => {
     }
 
     const insertData: Record<string, unknown> = {
-      name,
-      email,
-      phone,
+      name: name || "Visitante",
+      email: email || "",
+      phone: phone || "",
       campaign_id: campaignId,
       privacy_consent: true,
       origin: safeOrigin,
@@ -204,6 +222,7 @@ serve(async (req: Request) => {
       class_schedule: classSchedule,
       modality,
       school_network: schoolNetwork,
+      custom_answers: customAnswers,
       lead_status: "novo",
       updated_at: nowIso,
     };

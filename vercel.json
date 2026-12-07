@@ -27,6 +27,16 @@
       ],
       "destination": "/public/index.html"
     },
+    {
+      "source": "/((?!assets/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "formu.oficinadeestudos.com"
+        }
+      ],
+      "destination": "/public/funil-formu.html"
+    },
     { "source": "/", "destination": "/public/funil-captacao-whatsapp.html" },
     { "source": "/funil-captacao-whatsapp", "destination": "/public/funil-captacao-whatsapp.html" },
     { "source": "/funil-captacao-whatsapp.html", "destination": "/public/funil-captacao-whatsapp.html" },
@@ -35,6 +45,9 @@
     { "source": "/aulao", "destination": "/public/funil-aulao.html" },
     { "source": "/funil-envio-email", "destination": "/public/index.html" },
     { "source": "/funil-envio-email.html", "destination": "/public/index.html" },
+    { "source": "/funil-formu", "destination": "/public/funil-formu.html" },
+    { "source": "/funil-formu.html", "destination": "/public/funil-formu.html" },
+    { "source": "/formu", "destination": "/public/funil-formu.html" },
     { "source": "/privacidade", "destination": "/public/privacidade.html" },
     { "source": "/privacidade.html", "destination": "/public/privacidade.html" },
     { "source": "/termos", "destination": "/public/termos.html" },

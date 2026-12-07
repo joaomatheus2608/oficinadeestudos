@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funil Formulário — Painel Oficina de Estudos</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../public/assets/images/logo-blue.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>window.__ENV = { SUPABASE_URL: 'https://qliosdkejhnxybrluriw.supabase.co', SUPABASE_ANON_KEY: 'sb_publishable__JOFD8fFD995D2517MRJAQ_WTJlFi30' };</script>
+  <style>
+    .field-builder-list { display: flex; flex-direction: column; gap: .75rem; margin-top: .5rem; }
+    .field-builder-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: .9rem;
+    }
+    .field-builder-item__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .65rem;
+    }
+    .field-builder-item__title {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .field-builder-item__actions { display: flex; gap: .35rem; }
+    .var-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+    .var-chip {
+      font-size: .74rem;
+      font-weight: 600;
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      cursor: pointer;
+    }
+    .var-chip:hover { background: #dbeafe; }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu administrativo">
+    <div class="sidebar__logo" style="justify-content:center;">
+      <img src="../public/assets/images/logo-white.png" alt="Oficina de Estudos" style="height:68px;width:auto;object-fit:contain;" />
+    </div>
+
+    <nav class="sidebar__nav">
+      <span class="nav-section-label">Funis de Captação</span>
+      <button class="nav-link" onclick="location.href='whatsapp.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Funil WhatsApp
+      </button>
+      <button class="nav-link" onclick="location.href='aulao.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+        Funil Aulão
+      </button>
+      <button class="nav-link" onclick="location.href='email.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+        Funil E-mail
+      </button>
+      <button class="nav-link active" onclick="location.href='formu.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Funil Formulário
+      </button>
+
+      <span class="nav-section-label" style="margin-top:.5rem;">Gestão Geral</span>
+      <button class="nav-link" onclick="location.href='index.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link" onclick="location.href='turmas.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Turmas
+      </button>
+      <button class="nav-link" onclick="location.href='leads.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Todos os Leads
+      </button>
+      <button class="nav-link" onclick="location.href='sends.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Histórico de Envios
+      </button>
+      <span class="nav-section-label">Sistema</span>
+      <button class="nav-link" onclick="location.href='settings.html'">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Configurações
+      </button>
+      <button class="nav-link" id="signout-btn">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sair
+      </button>
+    </nav>
+    <div class="sidebar__footer"><strong id="sidebar-user-email">—</strong>Painel Administrativo</div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar__left">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div>
+          <div class="admin-topbar__title">Funil Formulário</div>
+          <div class="admin-topbar__subtitle">Formulários totalmente editáveis para formu.oficinadeestudos.com</div>
+        </div>
+      </div>
+      <div class="admin-topbar__right">
+        <div class="topbar-user">
+          <div class="topbar-user__avatar" id="user-avatar">?</div>
+          <span id="topbar-user-name">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header__title">Campanhas de Formulário Editável</h1>
+          <p class="page-header__desc">Crie perguntas personalizadas (texto, telefone, e-mail, select, múltipla escolha) e defina a mensagem exata que chega no WhatsApp.</p>
+        </div>
+        <div class="page-header__actions">
+          <button class="btn btn--blue" id="new-campaign-btn">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Nova Campanha de Formulário
+          </button>
+        </div>
+      </div>
+
+      <!-- Active campaign banner -->
+      <div id="active-campaign-banner" style="display:none;margin-bottom:1.5rem;" class="alert alert--success">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Campanha ativa em <strong>formu.oficinadeestudos.com</strong>: <strong id="active-campaign-name">—</strong></span>
+      </div>
+
+      <!-- Campaigns grid -->
+      <div id="campaigns-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 310px),1fr));gap:1.25rem;">
+        <div style="text-align:center;padding:3rem;color:var(--gray-text);grid-column:1/-1;">Carregando campanhas…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CAMPAIGN MODAL ===== -->
+<div class="modal-overlay" id="campaign-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal modal--lg" style="max-width:780px;">
+    <div class="modal__header">
+      <h2 class="modal__title" id="modal-title">Nova Campanha de Formulário</h2>
+      <button class="modal__close" id="modal-close" aria-label="Fechar">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div id="modal-alert" class="alert alert--error" style="display:none;margin-bottom:1rem;" role="alert">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="modal-alert-msg"></span>
+      </div>
+
+      <form id="campaign-form" class="admin-form" novalidate>
+        <input type="hidden" id="c-id" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name">Nome da campanha (interno) *</label>
+            <input type="text" id="c-name" class="form-control" placeholder="Ex: Campanha Química - Estequiometria" required />
+          </div>
+          <div class="form-group">
+            <label for="c-cta">Texto do botão de envio *</label>
+            <input type="text" id="c-cta" class="form-control" value="ENVIAR E IR PARA O WHATSAPP" placeholder="Ex: QUERO A AULA NO WHATSAPP" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-title">Título exibido acima do formulário *</label>
+          <input type="text" id="c-title" class="form-control" placeholder="Ex: AULA DE ESTEQUIOMETRIA" required />
+        </div>
+
+        <div class="form-group">
+          <label for="c-desc">Subtítulo / Descrição do formulário *</label>
+          <textarea id="c-desc" class="form-control" rows="2" placeholder="Ex: Preencha seus dados abaixo para falar com nossa equipe no WhatsApp." required></textarea>
+        </div>
+
+        <!-- BUILDER DE PERGUNTAS -->
+        <div class="form-group" style="margin-top:1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;">
+            <label style="margin:0;">Perguntas / Campos do Formulário *</label>
+            <button type="button" class="btn btn--sm btn--blue" id="add-field-btn">+ Adicionar Pergunta</button>
+          </div>
+          <div id="fields-list" class="field-builder-list"></div>
+        </div>
+
+        <!-- MENSAGEM DO WHATSAPP -->
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="c-wa-template">Mensagem que vai chegar no WhatsApp *</label>
+          <textarea id="c-wa-template" class="form-control" rows="4" placeholder="Ex: Olá! Vou fazer a prova do SSA 2 e quero a aula de estequiometria" required></textarea>
+          <span class="form-hint">Clique em uma variável abaixo para inserir a resposta do aluno na mensagem (ou escreva apenas a frase fixa que desejar):</span>
+          <div id="var-chips" class="var-chips"></div>
+        </div>
+
+        <div class="form-group" style="margin-top:1rem;">
+          <label>Status da campanha</label>
+          <label class="toggle-wrap">
+            <div class="toggle"><input type="checkbox" id="c-active" /><span class="toggle__slider"></span></div>
+            <span class="toggle__label" id="c-active-label">Inativa (rascunho)</span>
+          </label>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn btn--primary" id="save-campaign-btn">
+        <span id="save-spinner" class="spinner" style="display:none;width:16px;height:16px;border-width:2px;"></span>
+        Salvar Campanha
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/admin-utils.js"></script>
+<script>
+(async function() {
+  const session = await requireAuth();
+  if (!session) return;
+
+  document.getElementById('sidebar-user-email').textContent = session.user.email;
+  document.getElementById('topbar-user-name').textContent   = session.user.email.split('@')[0];
+  document.getElementById('user-avatar').textContent        = session.user.email[0]?.toUpperCase();
+  initSidebar();
+
+  const sb = getSB();
+  let campaigns = [];
+  let leadCounts = {};
+  let editingId = null;
+  let builderFields = [];
+
+  const DEFAULT_FIELDS = [
+    { key: 'nome', label: 'Nome', type: 'text', placeholder: 'Digite seu nome completo', required: true, options: [] },
+    { key: 'telefone', label: 'Telefone / WhatsApp', type: 'tel', placeholder: '(81) 99999-9999', required: true, options: [] },
+    { key: 'email', label: 'E-mail', type: 'email', placeholder: 'seuemail@exemplo.com', required: true, options: [] },
+    { key: 'colegio_onde_estuda', label: 'Colégio onde estuda', type: 'text', placeholder: 'Nome do seu colégio', required: true, options: [] },
+  ];
+
+  function slugifyKey(str) {
+    return String(str || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '') || 'campo';
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  const activeToggle = document.getElementById('c-active');
+  const activeLabel  = document.getElementById('c-active-label');
+  activeToggle.addEventListener('change', () => {
+    activeLabel.textContent = activeToggle.checked
+      ? 'Ativa (será exibida em formu.oficinadeestudos.com)'
+      : 'Inativa (rascunho)';
+  });
+
+  function renderVarChips() {
+    const wrap = document.getElementById('var-chips');
+    const chips = builderFields.map(f => ({
+      key: f.key || slugifyKey(f.label),
+      label: f.label || f.key,
+    }));
+    chips.push({ key: 'respostas', label: 'Todas as respostas' });
+
+    wrap.innerHTML = chips.map(c =>
+      `<button type="button" class="var-chip" data-var="{${escapeHtml(c.key)}}">{${escapeHtml(c.key)}}</button>`
+    ).join('');
+
+    wrap.querySelectorAll('.var-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ta = document.getElementById('c-wa-template');
+        const token = btn.dataset.var;
+        const start = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = start + token.length;
+      });
+    });
+  }
+
+  function renderBuilderFields() {
+    const list = document.getElementById('fields-list');
+    if (!builderFields.length) {
+      list.innerHTML = `<div style="padding:1rem;text-align:center;color:var(--gray-text);border:1px dashed #cbd5e1;border-radius:10px;">Nenhuma pergunta adicionada. Clique em "+ Adicionar Pergunta".</div>`;
+      renderVarChips();
+      return;
+    }
+
+    list.innerHTML = builderFields.map((f, idx) => {
+      const needsOptions = f.type === 'select' || f.type === 'radio';
+      const optsText = Array.isArray(f.options) ? f.options.join('\n') : '';
+      return `
+      <div class="field-builder-item" data-idx="${idx}">
+        <div class="field-builder-item__top">
+          <span class="field-builder-item__title">Pergunta #${idx + 1} · Variável: <code>{${escapeHtml(f.key)}}</code></span>
+          <div class="field-builder-item__actions">
+            <button type="button" class="btn btn--sm btn--ghost" onclick="moveField(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">↑</button>
+            <button type="button" class="btn btn--sm btn--ghost" onclick="moveField(${idx}, 1)" ${idx === builderFields.length - 1 ? 'disabled' : ''} title="Descer">↓</button>
+            <button type="button" class="btn btn--sm btn--danger" onclick="removeField(${idx})" title="Remover">Remover</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pergunta / Rótulo *</label>
+            <input type="text" class="form-control fb-label" value="${escapeHtml(f.label)}" placeholder="Ex: Colégio onde estuda" />
+          </div>
+          <div class="form-group">
+            <label>Tipo de resposta</label>
+            <select class="form-control fb-type">
+              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Texto curto</option>
+              <option value="tel" ${f.type === 'tel' ? 'selected' : ''}>WhatsApp / Telefone</option>
+              <option value="email" ${f.type === 'email' ? 'selected' : ''}>E-mail</option>
+              <option value="select" ${f.type === 'select' ? 'selected' : ''}>Seleção (Dropdown / Select)</option>
+              <option value="radio" ${f.type === 'radio' ? 'selected' : ''}>Botões de escolha (Cards)</option>
+              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Número</option>
+              <option value="textarea" ${f.type === 'textarea' ? 'selected' : ''}>Texto longo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Placeholder (dica dentro do campo)</label>
+            <input type="text" class="form-control fb-placeholder" value="${escapeHtml(f.placeholder || '')}" placeholder="Ex: Digite aqui..." />
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:.4rem;">
+            <label style="display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;margin:0;">
+              <input type="checkbox" class="fb-required" ${f.required !== false ? 'checked' : ''} />
+              <span>Campo obrigatório</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group fb-options-wrap" style="${needsOptions ? '' : 'display:none;'}margin-top:.35rem;">
+          <label>Opções (uma por linha) *</label>
+          <textarea class="form-control fb-options" rows="3" placeholder="SSA 1&#10;SSA 2&#10;ENEM">${escapeHtml(optsText)}</textarea>
+        </div>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.field-builder-item').forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      const labelInput = el.querySelector('.fb-label');
+      const typeSelect = el.querySelector('.fb-type');
+      const phInput    = el.querySelector('.fb-placeholder');
+      const reqCheck   = el.querySelector('.fb-required');
+      const optsWrap   = el.querySelector('.fb-options-wrap');
+      const optsArea   = el.querySelector('.fb-options');
+      const titleEl    = el.querySelector('.field-builder-item__title');
+
+      labelInput.addEventListener('input', () => {
+        builderFields[idx].label = labelInput.value;
+        builderFields[idx].key = slugifyKey(labelInput.value) || `campo_${idx + 1}`;
+        titleEl.innerHTML = `Pergunta #${idx + 1} · Variável: <code>{${escapeHtml(builderFields[idx].key)}}</code>`;
+        renderVarChips();
+      });
+
+      typeSelect.addEventListener('change', () => {
+        builderFields[idx].type = typeSelect.value;
+        const showOpts = typeSelect.value === 'select' || typeSelect.value === 'radio';
+        optsWrap.style.display = showOpts ? '' : 'none';
+      });
+
+      phInput.addEventListener('input', () => {
+        builderFields[idx].placeholder = phInput.value;
+      });
+
+      reqCheck.addEventListener('change', () => {
+        builderFields[idx].required = reqCheck.checked;
+      });
+
+      optsArea.addEventListener('input', () => {
+        builderFields[idx].options = optsArea.value
+          .split('\n')
+          .map(x => x.trim())
+          .filter(Boolean);
+      });
+    });
+
+    renderVarChips();
+  }
+
+  window.moveField = function(idx, delta) {
+    const target = idx + delta;
+    if (target < 0 || target >= builderFields.length) return;
+    const tmp = builderFields[idx];
+    builderFields[idx] = builderFields[target];
+    builderFields[target] = tmp;
+    renderBuilderFields();
+  };
+
+  window.removeField = function(idx) {
+    builderFields.splice(idx, 1);
+    renderBuilderFields();
+  };
+
+  document.getElementById('add-field-btn').addEventListener('click', () => {
+    const n = builderFields.length + 1;
+    builderFields.push({
+      key: `pergunta_${n}`,
+      label: `Nova pergunta ${n}`,
+      type: 'text',
+      placeholder: '',
+      required: true,
+      options: [],
+    });
+    renderBuilderFields();
+  });
+
+  async function loadCampaigns() {
+    const [{ data, error }, { data: leadsData }] = await Promise.all([
+      sb.from('campaigns').select('*').eq('type', 'formu').order('created_at', { ascending: false }),
+      sb.from('leads').select('campaign_id').eq('origin', 'formu'),
+    ]);
+    if (error) { toast('Erro ao carregar campanhas: ' + error.message, 'error'); return; }
+    campaigns = data || [];
+    leadCounts = {};
+    (leadsData || []).forEach(l => {
+      leadCounts[l.campaign_id] = (leadCounts[l.campaign_id] || 0) + 1;
+    });
+    renderCampaigns();
+
+    const active = campaigns.find(c => c.is_active);
+    const banner = document.getElementById('active-campaign-banner');
+    if (active) {
+      banner.style.display = '';
+      document.getElementById('active-campaign-name').textContent = active.name;
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function renderCampaigns() {
+    const grid = document.getElementById('campaigns-grid');
+    if (!campaigns.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+        <h3 class="empty-state__title">Nenhuma campanha de Formulário criada</h3>
+        <p class="empty-state__desc">Clique em "Nova Campanha de Formulário" para montar suas perguntas e configurar a mensagem do WhatsApp.</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = campaigns.map(c => {
+      const count = leadCounts[c.id] || 0;
+      const fieldsCount = Array.isArray(c.form_fields) ? c.form_fields.length : 0;
+      return `
+      <div class="campaign-card">
+        <div class="campaign-card__status-bar campaign-card__status-bar--${c.is_active ? 'active' : 'inactive'}"></div>
+        <div class="campaign-card__body">
+          <div class="campaign-card__meta">
+            ${statusBadge(c.is_active ? 'active' : 'inactive')}
+            <span style="font-size:.75rem;color:var(--gray-text);">${fmtDateOnly(c.created_at)}</span>
+            <span style="margin-left:auto;font-size:.75rem;font-weight:700;color:var(--blue-deep);background:var(--gray-light);padding:.2em .6em;border-radius:999px;">${count} inscrito${count !== 1 ? 's' : ''}</span>
+          </div>
+          <h3 class="campaign-card__name">${escapeHtml(c.name)}</h3>
+          <p class="campaign-card__title">${escapeHtml(c.title)}</p>
+          <p style="font-size:.82rem;color:var(--gray-text);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${escapeHtml(c.description || '')}</p>
+          <div style="margin-top:.75rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:.78rem;color:var(--blue-deep);">📝 ${fieldsCount} pergunta${fieldsCount !== 1 ? 's' : ''}</span>
+            <span style="font-size:.78rem;color:var(--success);">📱 Mensagem personalizada</span>
+          </div>
+        </div>
+        <div class="campaign-card__footer">
+          <a href="leads.html?origin=formu&campaign=${c.id}" class="btn btn--sm btn--primary" style="margin-right:auto;">Ver Inscritos (${count})</a>
+          ${!c.is_active ? `<button class="btn btn--sm btn--outline" onclick="activateCampaign('${c.id}')">Ativar</button>` : `<button class="btn btn--sm btn--ghost" onclick="deactivateCampaign('${c.id}')">Desativar</button>`}
+          <button class="btn btn--sm btn--ghost" onclick="editCampaign('${c.id}')">Editar</button>
+          <button class="btn btn--sm btn--danger" onclick="deleteCampaign('${c.id}')">Excluir</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const modal = document.getElementById('campaign-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalAlert = document.getElementById('modal-alert');
+  const modalAlertMsg = document.getElementById('modal-alert-msg');
+
+  function openModal(title = 'Nova Campanha de Formulário') {
+    modalTitle.textContent = title;
+    modalAlert.style.display = 'none';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  document.getElementById('new-campaign-btn').addEventListener('click', () => {
+    editingId = null;
+    document.getElementById('campaign-form').reset();
+    document.getElementById('c-id').value = '';
+    document.getElementById('c-cta').value = 'ENVIAR E IR PARA O WHATSAPP';
+    document.getElementById('c-wa-template').value = 'Olá! Vou fazer a prova do SSA 2 e quero a aula de estequiometria';
+    activeToggle.checked = false;
+    activeLabel.textContent = 'Inativa (rascunho)';
+    builderFields = JSON.parse(JSON.stringify(DEFAULT_FIELDS));
+    renderBuilderFields();
+    openModal('Nova Campanha de Formulário');
+  });
+
+  window.editCampaign = function(id) {
+    const c = campaigns.find(x => x.id === id);
+    if (!c) return;
+    editingId = id;
+    document.getElementById('c-id').value = c.id;
+    document.getElementById('c-name').value = c.name || '';
+    document.getElementById('c-title').value = c.title || '';
+    document.getElementById('c-desc').value = c.description || '';
+    document.getElementById('c-cta').value = c.cta_text || 'ENVIAR E IR PARA O WHATSAPP';
+    document.getElementById('c-wa-template').value = c.whatsapp_template || '';
+    activeToggle.checked = !!c.is_active;
+    activeLabel.textContent = activeToggle.checked
+      ? 'Ativa (será exibida em formu.oficinadeestudos.com)'
+      : 'Inativa (rascunho)';
+    builderFields = Array.isArray(c.form_fields) && c.form_fields.length
+      ? JSON.parse(JSON.stringify(c.form_fields))
+      : JSON.parse(JSON.stringify(DEFAULT_FIELDS));
+    renderBuilderFields();
+    openModal('Editar Campanha de Formulário');
+  };
+
+  window.activateCampaign = async function(id) {
+    await sb.from('campaigns').update({ is_active: false }).eq('type', 'formu').neq('id', id);
+    const { error } = await sb.from('campaigns').update({ is_active: true }).eq('id', id);
+    if (error) { toast('Erro ao ativar: ' + error.message, 'error'); return; }
+    toast('Campanha ativada em formu.oficinadeestudos.com!', 'success');
+    await loadCampaigns();
+  };
+
+  window.deactivateCampaign = async function(id) {
+    const { error } = await sb.from('campaigns').update({ is_active: false }).eq('id', id);
+    if (error) { toast('Erro ao desativar: ' + error.message, 'error'); return; }
+    toast('Campanha desativada.', 'info');
+    await loadCampaigns();
+  };
+
+  window.deleteCampaign = async function(id) {
+    const c = campaigns.find(x => x.id === id);
+    if (!c) return;
+    if (!confirm(`Excluir a campanha "${c.name}"?`)) return;
+    const { error } = await sb.from('campaigns').delete().eq('id', id);
+    if (error) { toast('Erro ao excluir: ' + error.message, 'error'); return; }
+    toast('Campanha excluída.', 'info');
+    await loadCampaigns();
+  };
+
+  document.getElementById('save-campaign-btn').addEventListener('click', async () => {
+    const name = document.getElementById('c-name').value.trim();
+    const title = document.getElementById('c-title').value.trim();
+    const description = document.getElementById('c-desc').value.trim();
+    const cta_text = document.getElementById('c-cta').value.trim() || 'ENVIAR E IR PARA O WHATSAPP';
+    const whatsapp_template = document.getElementById('c-wa-template').value.trim();
+    const is_active = activeToggle.checked;
+
+    if (!name || !title || !description || !whatsapp_template) {
+      modalAlertMsg.textContent = 'Preencha Nome, Título, Descrição e a Mensagem do WhatsApp.';
+      modalAlert.style.display = '';
+      return;
+    }
+
+    if (!builderFields.length) {
+      modalAlertMsg.textContent = 'Adicione pelo menos uma pergunta no formulário.';
+      modalAlert.style.display = '';
+      return;
+    }
+
+    // Valida chaves únicas e opções de select/radio
+    const usedKeys = new Set();
+    const sanitizedFields = builderFields.map((f, idx) => {
+      let key = slugifyKey(f.label || f.key || `campo_${idx + 1}`);
+      while (usedKeys.has(key)) { key = `${key}_${idx + 1}`; }
+      usedKeys.add(key);
+      return {
+        key,
+        label: String(f.label || `Pergunta ${idx + 1}`).trim(),
+        type: f.type || 'text',
+        placeholder: String(f.placeholder || '').trim(),
+        required: f.required !== false,
+        options: (f.type === 'select' || f.type === 'radio') ? (f.options || []) : [],
+      };
+    });
+
+    const missingOptions = sanitizedFields.find(f => (f.type === 'select' || f.type === 'radio') && !f.options.length);
+    if (missingOptions) {
+      modalAlertMsg.textContent = `A pergunta "${missingOptions.label}" precisa ter pelo menos uma opção (uma por linha).`;
+      modalAlert.style.display = '';
+      return;
+    }
+
+    const btn = document.getElementById('save-campaign-btn');
+    const spinner = document.getElementById('save-spinner');
+    btn.disabled = true;
+    spinner.style.display = '';
+    modalAlert.style.display = 'none';
+
+    try {
+      if (is_active) {
+        const q = sb.from('campaigns').update({ is_active: false }).eq('type', 'formu');
+        if (editingId) q.neq('id', editingId);
+        await q;
+      }
+
+      const payload = {
+        type: 'formu',
+        name,
+        title,
+        description,
+        cta_text,
+        whatsapp_template,
+        form_fields: sanitizedFields,
+        is_active,
+        updated_at: new Date().toISOString(),
+      };
+
+      let res;
+      if (editingId) {
+        res = await sb.from('campaigns').update(payload).eq('id', editingId);
+      } else {
+        res = await sb.from('campaigns').insert(payload);
+      }
+      if (res.error) throw res.error;
+
+      toast(editingId ? 'Campanha atualizada!' : 'Campanha criada com sucesso!', 'success');
+      closeModal();
+      await loadCampaigns();
+    } catch (err) {
+      modalAlertMsg.textContent = 'Erro ao salvar: ' + (err.message || 'verifique os campos.');
+      modalAlert.style.display = '';
+    } finally {
+      btn.disabled = false;
+      spinner.style.display = 'none';
+    }
+  });
+
+  await loadCampaigns();
+})();
+</script>
+</body>
+</html>
