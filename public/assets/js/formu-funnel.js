@@ -79,7 +79,7 @@
         return `
           <div class="form-group">
             <label for="${id}">${escapeHtml(f.label)} ${reqMark}</label>
-            <textarea id="${id}" data-key="${escapeHtml(f.key)}" rows="3" placeholder="${escapeHtml(f.placeholder || '')}"></textarea>
+            <textarea id="${id}" data-key="${escapeHtml(f.key)}" class="form-control" rows="3" placeholder="${escapeHtml(f.placeholder || '')}"></textarea>
             <span class="form-error-msg" id="${errId}" role="alert">Preencha este campo.</span>
           </div>
         `;
@@ -95,7 +95,7 @@
       return `
         <div class="form-group">
           <label for="${id}">${escapeHtml(f.label)} ${reqMark}</label>
-          <input type="${inputType}" id="${id}" data-key="${escapeHtml(f.key)}" placeholder="${escapeHtml(f.placeholder || '')}" />
+          <input type="${inputType}" id="${id}" data-key="${escapeHtml(f.key)}" class="form-control" placeholder="${escapeHtml(f.placeholder || '')}" />
           <span class="form-error-msg" id="${errId}" role="alert">${errText}</span>
         </div>
       `;
