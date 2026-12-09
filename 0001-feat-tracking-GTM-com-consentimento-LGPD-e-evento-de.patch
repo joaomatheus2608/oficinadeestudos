@@ -1,0 +1,228 @@
+From 7053645a6be3c6ca3dc5a758baab15e8683c1b1a Mon Sep 17 00:00:00 2001
+From: Turbo Partners <noreply@turbopartners.com.br>
+Date: Wed, 9 Dec 2026 14:39:28 -0300
+Subject: [PATCH] feat(tracking): GTM com consentimento LGPD e evento de lead
+ nos funis
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- tracking.js carrega o GTM-PD4LQDZ só após 'Aceitar Todos'
+- funis WhatsApp, Aulão, Formulário e E-mail enviam 'oe_lead' ao dataLayer
+  (funil, interesse e event_id; sem dados pessoais)
+- aviso de cookies passa a citar cookies de medição e publicidade
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JzAKRm7t6PstSZ62mpv9tV
+---
+ public/assets/js/aulao-funnel.js    |  2 +
+ public/assets/js/cookies.js         |  3 ++
+ public/assets/js/formu-funnel.js    |  1 +
+ public/assets/js/landing.js         |  1 +
+ public/assets/js/tracking.js        | 64 +++++++++++++++++++++++++++++
+ public/assets/js/whatsapp-funnel.js |  2 +
+ public/funil-aulao.html             |  1 +
+ public/funil-captacao-whatsapp.html |  1 +
+ public/funil-formu.html             |  1 +
+ public/index.html                   |  1 +
+ 10 files changed, 77 insertions(+)
+ create mode 100644 public/assets/js/tracking.js
+
+diff --git a/public/assets/js/aulao-funnel.js b/public/assets/js/aulao-funnel.js
+index df1d555..6126989 100644
+--- a/public/assets/js/aulao-funnel.js
++++ b/public/assets/js/aulao-funnel.js
+@@ -367,6 +367,7 @@
+           console.warn('[OE] Erro da Edge Function ao salvar lead, redirecionando para WhatsApp:', result);
+         }
+ 
++        if (window.OETracking) window.OETracking.lead('aulao', { interest: payload.interest });
+         const waUrl = buildWhatsAppUrl(payload);
+         if (form) form.style.display = 'none';
+         if (fallbackLink) fallbackLink.href = waUrl;
+@@ -378,6 +379,7 @@
+       } catch (err) {
+         console.error('[OE] Aulao funnel error:', err);
+         // Fallback resiliente: nunca trava o lead se houver erro de rede ou banco
++        if (window.OETracking) window.OETracking.lead('aulao', { interest: payload.interest });
+         const waUrl = buildWhatsAppUrl(payload);
+         if (form) form.style.display = 'none';
+         if (fallbackLink) fallbackLink.href = waUrl;
+diff --git a/public/assets/js/cookies.js b/public/assets/js/cookies.js
+index 5141117..797fd07 100644
+--- a/public/assets/js/cookies.js
++++ b/public/assets/js/cookies.js
+@@ -27,6 +27,8 @@
+     } catch (_) {}
+     // Also set a first-party functional cookie (180 days)
+     document.cookie = `oe_cookie_consent=${payload.analytics ? 'all' : 'essential'}; path=/; max-age=15552000; SameSite=Lax`;
++    // Avisa o rastreamento (tracking.js) para carregar o GTM se houve aceite
++    try { document.dispatchEvent(new CustomEvent('oe:consent', { detail: payload })); } catch (_) {}
+   }
+ 
+   function createBanner() {
+@@ -45,6 +47,7 @@
+           <strong>Privacidade & Cookies (LGPD)</strong>
+           <p>
+             Utilizamos cookies essenciais para o funcionamento seguro da plataforma e proteção contra spam.
++            Ao clicar em "Aceitar Todos", você também autoriza cookies de medição e publicidade (Meta e Google), usados para avaliar nossas campanhas.
+             Consulte nossa <a href="privacidade.html">Política de Privacidade</a> e
+             <a href="termos.html">Termos de Uso</a>.
+           </p>
+diff --git a/public/assets/js/formu-funnel.js b/public/assets/js/formu-funnel.js
+index 6a55070..d84b7d7 100644
+--- a/public/assets/js/formu-funnel.js
++++ b/public/assets/js/formu-funnel.js
+@@ -309,6 +309,7 @@
+       } catch (err) {
+         console.warn('[OE] Erro de rede ao registrar lead formu, redirecionando para WhatsApp:', err);
+       } finally {
++        if (window.OETracking) window.OETracking.lead('formulario');
+         if (form) form.style.display = 'none';
+         if (fallbackLink) fallbackLink.href = waUrl;
+         if (successEl) successEl.classList.add('visible');
+diff --git a/public/assets/js/landing.js b/public/assets/js/landing.js
+index 134b9e3..41738c6 100644
+--- a/public/assets/js/landing.js
++++ b/public/assets/js/landing.js
+@@ -279,6 +279,7 @@
+       }
+ 
+       // Show success
++      if (window.OETracking) window.OETracking.lead('email');
+       showSuccess(payload.email);
+     } catch (err) {
+       console.error('[OE] Submit error:', err);
+diff --git a/public/assets/js/tracking.js b/public/assets/js/tracking.js
+new file mode 100644
+index 0000000..b151212
+--- /dev/null
++++ b/public/assets/js/tracking.js
+@@ -0,0 +1,64 @@
++/**
++ * OFICINA DE ESTUDOS — Rastreamento (GTM / Meta Pixel)
++ *
++ * - O Google Tag Manager (GTM-PD4LQDZ) só é carregado depois que o visitante
++ *   clica em "Aceitar Todos" no aviso de cookies (LGPD). Quem escolhe
++ *   "Apenas Essenciais" não é rastreado.
++ * - Os funis chamam OETracking.lead('<funil>', { interest }) quando o cadastro
++ *   é concluído. Isso envia o evento "oe_lead" ao dataLayer, que no GTM dispara
++ *   o evento Lead do pixel do Meta. Nenhum dado pessoal (nome, e-mail,
++ *   telefone) é enviado ao dataLayer.
++ */
++(function () {
++  'use strict';
++
++  var GTM_ID = 'GTM-PD4LQDZ';
++  var CONSENT_KEY = 'oe_cookie_consent_v1';
++  var loaded = false;
++
++  window.dataLayer = window.dataLayer || [];
++
++  function hasMarketingConsent() {
++    try {
++      var raw = localStorage.getItem(CONSENT_KEY);
++      return raw ? JSON.parse(raw).analytics === true : false;
++    } catch (_) {
++      return false;
++    }
++  }
++
++  function loadGTM() {
++    if (loaded || !hasMarketingConsent()) return;
++    loaded = true;
++    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
++    var s = document.createElement('script');
++    s.async = true;
++    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
++    var first = document.getElementsByTagName('script')[0];
++    first.parentNode.insertBefore(s, first);
++  }
++
++  function eventId() {
++    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
++      return window.crypto.randomUUID();
++    }
++    return 'oe-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
++  }
++
++  window.OETracking = {
++    loadIfConsented: loadGTM,
++    lead: function (funnel, extra) {
++      var data = {
++        event: 'oe_lead',
++        oe_funnel: funnel || 'desconhecido',
++        oe_interest: (extra && extra.interest) || null,
++        event_id: eventId(),
++      };
++      window.dataLayer.push(data);
++    },
++  };
++
++  // Carrega o GTM quando o visitante aceita os cookies (evento disparado por cookies.js)
++  document.addEventListener('oe:consent', loadGTM);
++  loadGTM();
++})();
+diff --git a/public/assets/js/whatsapp-funnel.js b/public/assets/js/whatsapp-funnel.js
+index c76c6a7..c6ec8e6 100644
+--- a/public/assets/js/whatsapp-funnel.js
++++ b/public/assets/js/whatsapp-funnel.js
+@@ -466,6 +466,8 @@
+           return;
+         }
+ 
++        if (window.OETracking) window.OETracking.lead('whatsapp', { interest: payload.interest });
++
+         const waUrl = buildRedirectUrl(payload);
+         if (form) form.style.display = 'none';
+         if (fallbackLink) fallbackLink.href = waUrl;
+diff --git a/public/funil-aulao.html b/public/funil-aulao.html
+index 34ab9c1..861541f 100644
+--- a/public/funil-aulao.html
++++ b/public/funil-aulao.html
+@@ -281,6 +281,7 @@
+ <script src="/assets/js/utils.js"></script>
+ <script src="/assets/js/aulao-funnel.js"></script>
+ <script src="/assets/js/cookies.js"></script>
++<script src="/assets/js/tracking.js"></script>
+ <script>
+   const hamburgerBtn = document.getElementById('hamburger-btn');
+   const mainNav = document.getElementById('main-nav');
+diff --git a/public/funil-captacao-whatsapp.html b/public/funil-captacao-whatsapp.html
+index ccef04b..7702881 100644
+--- a/public/funil-captacao-whatsapp.html
++++ b/public/funil-captacao-whatsapp.html
+@@ -279,6 +279,7 @@
+ <script src="assets/js/utils.js"></script>
+ <script src="assets/js/whatsapp-funnel.js"></script>
+ <script src="assets/js/cookies.js"></script>
++<script src="assets/js/tracking.js"></script>
+ <script>
+   const hamburgerBtn = document.getElementById('hamburger-btn');
+   const mainNav = document.getElementById('main-nav');
+diff --git a/public/funil-formu.html b/public/funil-formu.html
+index cba2a1a..39be33a 100644
+--- a/public/funil-formu.html
++++ b/public/funil-formu.html
+@@ -134,5 +134,6 @@
+ <script src="/assets/js/utils.js"></script>
+ <script src="/assets/js/formu-funnel.js"></script>
+ <script src="/assets/js/cookies.js"></script>
++<script src="/assets/js/tracking.js"></script>
+ </body>
+ </html>
+diff --git a/public/index.html b/public/index.html
+index b1c2a25..8e27c5c 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -330,6 +330,7 @@
+ <script src="/assets/js/utils.js"></script>
+ <script src="/assets/js/landing.js"></script>
+ <script src="/assets/js/cookies.js"></script>
++<script src="/assets/js/tracking.js"></script>
+ 
+ <script>
+   const hamburgerBtn = document.getElementById('hamburger-btn');
+-- 
+2.43.0
+
