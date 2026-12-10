@@ -27,6 +27,8 @@
     } catch (_) {}
     // Also set a first-party functional cookie (180 days)
     document.cookie = `oe_cookie_consent=${payload.analytics ? 'all' : 'essential'}; path=/; max-age=15552000; SameSite=Lax`;
+    // Avisa o rastreamento (tracking.js) para carregar o GTM se houve aceite
+    try { document.dispatchEvent(new CustomEvent('oe:consent', { detail: payload })); } catch (_) {}
   }
 
   function createBanner() {
@@ -45,6 +47,7 @@
           <strong>Privacidade & Cookies (LGPD)</strong>
           <p>
             Utilizamos cookies essenciais para o funcionamento seguro da plataforma e proteção contra spam.
+            Ao clicar em "Aceitar Todos", você também autoriza cookies de medição e publicidade (Meta e Google), usados para avaliar nossas campanhas.
             Consulte nossa <a href="privacidade.html">Política de Privacidade</a> e
             <a href="termos.html">Termos de Uso</a>.
           </p>
