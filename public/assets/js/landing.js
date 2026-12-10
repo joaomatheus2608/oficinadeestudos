@@ -279,6 +279,7 @@
       }
 
       // Show success
+      if (window.OETracking) window.OETracking.lead('email');
       showSuccess(payload.email);
     } catch (err) {
       console.error('[OE] Submit error:', err);
