@@ -309,6 +309,7 @@
       } catch (err) {
         console.warn('[OE] Erro de rede ao registrar lead formu, redirecionando para WhatsApp:', err);
       } finally {
+        if (window.OETracking) window.OETracking.lead('formulario');
         if (form) form.style.display = 'none';
         if (fallbackLink) fallbackLink.href = waUrl;
         if (successEl) successEl.classList.add('visible');
