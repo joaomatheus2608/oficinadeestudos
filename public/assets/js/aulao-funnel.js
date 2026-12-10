@@ -367,6 +367,7 @@
           console.warn('[OE] Erro da Edge Function ao salvar lead, redirecionando para WhatsApp:', result);
         }
 
+        if (window.OETracking) window.OETracking.lead('aulao', { interest: payload.interest });
         const waUrl = buildWhatsAppUrl(payload);
         if (form) form.style.display = 'none';
         if (fallbackLink) fallbackLink.href = waUrl;
@@ -378,6 +379,7 @@
       } catch (err) {
         console.error('[OE] Aulao funnel error:', err);
         // Fallback resiliente: nunca trava o lead se houver erro de rede ou banco
+        if (window.OETracking) window.OETracking.lead('aulao', { interest: payload.interest });
         const waUrl = buildWhatsAppUrl(payload);
         if (form) form.style.display = 'none';
         if (fallbackLink) fallbackLink.href = waUrl;
