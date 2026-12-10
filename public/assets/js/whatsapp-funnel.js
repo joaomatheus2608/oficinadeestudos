@@ -466,6 +466,8 @@
           return;
         }
 
+        if (window.OETracking) window.OETracking.lead('whatsapp', { interest: payload.interest });
+
         const waUrl = buildRedirectUrl(payload);
         if (form) form.style.display = 'none';
         if (fallbackLink) fallbackLink.href = waUrl;
